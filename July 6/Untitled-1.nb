@@ -1,0 +1,88 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      2381,         78]
+NotebookOptionsPosition[      1779,         58]
+NotebookOutlinePosition[      2175,         74]
+CellTagsIndexPosition[      2132,         71]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Trade data in the Cloud", "Title",
+ CellChangeTimes->{{3.9611416340088167`*^9, 
+  3.961141637349427*^9}},ExpressionUUID->"b7ce36f3-48af-4232-b816-\
+4fce1fb91004"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CloudPut", "[", 
+  RowBox[{
+   RowBox[{
+   "Import", 
+    "[", "\"\</Users/Leonardo/Desktop/WSRP Project \
+Time/Data/used-data/trade-dataset.csv\>\"", "]"}], ",", 
+   RowBox[{"Permissions", "->", "\"\<Public\>\""}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9611414783462133`*^9, 3.961141510372487*^9}, {
+  3.961141556077331*^9, 3.96114157397091*^9}},
+ CellLabel->
+  "In[391]:=",ExpressionUUID->"9382b0bc-0ea2-43ee-9139-974742c52b41"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"CloudObject", "[", 
+   TemplateBox[{
+    "\"https://www.wolframcloud.com/obj/a3074937-230d-49b6-aea7-8764c985f8a5\"\
+", "https://www.wolframcloud.com/obj/a3074937-230d-49b6-aea7-8764c985f8a5"},
+    "HyperlinkURL"], "]"}],
+  CloudObject[
+  "https://www.wolframcloud.com/obj/a3074937-230d-49b6-aea7-8764c985f8a5"],
+  SelectWithContents->True]], "Output",
+ CellChangeTimes->{3.961141597848424*^9},
+ CellLabel->
+  "Out[391]=",ExpressionUUID->"c9a2f10f-364f-46ab-bbc8-527d6b1adb2a"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{374, Automatic}, {1, Automatic}},
+FrontEndVersion->"14.2 for Mac OS X ARM (64-bit) (March 16, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b29267a1-71c0-464e-a5a5-f9759c714b3c"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 168, 3, 96, "Title",ExpressionUUID->"b7ce36f3-48af-4232-b816-4fce1fb91004"],
+Cell[CellGroupData[{
+Cell[769, 29, 457, 11, 29, "Input",ExpressionUUID->"9382b0bc-0ea2-43ee-9139-974742c52b41"],
+Cell[1229, 42, 522, 12, 34, "Output",ExpressionUUID->"c9a2f10f-364f-46ab-bbc8-527d6b1adb2a"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
