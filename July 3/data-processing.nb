@@ -1,0 +1,3162 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    176173,       3154]
+NotebookOptionsPosition[    173618,       3097]
+NotebookOutlinePosition[    174045,       3114]
+CellTagsIndexPosition[    174002,       3111]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["GDP Dataset", "Title",
+ CellChangeTimes->{{3.9603847552135563`*^9, 3.9603847616489*^9}, {
+  3.960451981421751*^9, 
+  3.960452006306278*^9}},ExpressionUUID->"1124b786-7daa-452d-bb0d-\
+7ff2ad924e1a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"gdpData", "=", 
+  RowBox[{"Module", "[", "\n", "\t", 
+   RowBox[{
+    RowBox[{"{", "\n", "\t\t", 
+     RowBox[{
+     "step1", ",", "getCountries", ",", "associationCountryYearGDP", ",", 
+      "\n", "\t\t", "countries", ",", "listYearGDP", ",", "years", ",", 
+      "gdps", ",", "step2", ",", "result"}], "\n", "\t", "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"step1", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"<|", 
+         RowBox[{
+          RowBox[{"country", "->", 
+           RowBox[{"country", "[", 
+            RowBox[{"EntityProperty", "[", 
+             RowBox[{"\"\<Country\>\"", ",", "\"\<GDP\>\"", ",", 
+              RowBox[{"{", 
+               RowBox[{"\"\<Date\>\"", "->", "All"}], "}"}]}], "]"}], "]"}]}],
+           "//", "Normal"}], "|>"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"country", ",", 
+          RowBox[{"EntityList", "[", 
+           RowBox[{"EntityClass", "[", 
+            RowBox[{"\"\<Country\>\"", ",", "\"\<Countries\>\""}], "]"}], 
+           "]"}]}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"getCountries", "[", "a_", "]"}], ":=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Association", "[", 
+         RowBox[{
+          RowBox[{"Keys", "[", 
+           RowBox[{"step1", "[", 
+            RowBox[{"[", "a", "]"}], "]"}], "]"}], "->", "#"}], "]"}], "&"}], 
+       "/@", 
+       RowBox[{"Partition", "[", 
+        RowBox[{
+         RowBox[{"Flatten", "[", 
+          RowBox[{"Values", "[", 
+           RowBox[{"step1", "[", 
+            RowBox[{"[", "1", "]"}], "]"}], "]"}], "]"}], ",", "2"}], 
+        "]"}]}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"associationCountryYearGDP", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"getCountries", "[", "a", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", 
+          RowBox[{"Length", "[", "step1", "]"}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"countries", "=", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Keys", "[", "associationCountryYearGDP", "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"listYearGDP", "=", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{
+        RowBox[{"Values", "[", "associationCountryYearGDP", "]"}], ",", "2"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"years", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"DateObject", "[", 
+         RowBox[{"#", ",", "\"\<Year\>\""}], "]"}], "&"}], "/@", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"year", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"year", ",", "listYearGDP"}], "}"}]}], "]"}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"gdps", "=", 
+      RowBox[{"Round", "/@", 
+       RowBox[{"QuantityMagnitude", "/@", 
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"gdp", "[", 
+           RowBox[{"[", "2", "]"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"gdp", ",", "listYearGDP"}], "}"}]}], "]"}]}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step2", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"<|", 
+         RowBox[{
+          RowBox[{"\"\<Country\>\"", "->", 
+           RowBox[{"CommonName", "[", 
+            RowBox[{"countries", "[", 
+             RowBox[{"[", "i", "]"}], "]"}], "]"}]}], ",", 
+          RowBox[{"\"\<Year\>\"", "->", 
+           RowBox[{"ToExpression", "[", 
+            RowBox[{"DateString", "[", 
+             RowBox[{"years", "[", 
+              RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}]}], ",", 
+          RowBox[{"\"\<GDP\>\"", "->", 
+           RowBox[{"gdps", "[", 
+            RowBox[{"[", "i", "]"}], "]"}]}]}], "|>"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", 
+          RowBox[{"Length", "[", "countries", "]"}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"result", "=", 
+      RowBox[{"ToTabular", "[", "step2", "]"}]}], ";", "\[IndentingNewLine]", 
+     "result"}]}], "]"}]}]], "Code",
+ CellChangeTimes->{{3.960474002858281*^9, 3.960474084006686*^9}, {
+  3.96047445298633*^9, 3.9604744977505217`*^9}, {3.9604745345554256`*^9, 
+  3.960474631986259*^9}, {3.960475337383979*^9, 3.960475370341291*^9}, {
+  3.960475416023129*^9, 3.960475502738175*^9}, {3.9604757756416073`*^9, 
+  3.960475776135219*^9}, {3.960476781032217*^9, 3.960476816301108*^9}, {
+  3.960476848023671*^9, 3.960476922194345*^9}, {3.9605409362940207`*^9, 
+  3.96054096398595*^9}, {3.96054534918337*^9, 3.960545350409185*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"639fdfe7-b393-4045-a5d2-d03444402c03"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 6000, "ColumnCount" -> 3, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {
+         "GDP", "Integer64"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-71b8842b-272a-444d-b939-349732281d3a", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Integer64"|>|>, "KeyColumns" -> None, 
+         "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             TabularColumn[<|"Data" -> {{2, CompressedData["
+1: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
+I4NMsgmSRz6FhCiihP8DPSbhAg==
+                  "], 
+                  "AfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAfgh\
+anistanAfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAfgha\
+nistanAfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAfghan\
+istanAfghanistanAfghanistanAfghanistanAfghanistanAland IslandsAland \
+IslandsAland IslandsAland IslandsAland IslandsAland IslandsAland IslandsAland \
+IslandsAland IslandsAland IslandsAland IslandsAland IslandsAland IslandsAland \
+IslandsAland IslandsAland IslandsAland IslandsAland IslandsAland IslandsAland \
+IslandsAland IslandsAland IslandsAland IslandsAland \
+IslandsAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaA\
+lbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAl\
+baniaAlbaniaAlbaniaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlg\
+eriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlgeriaAlge\
+riaAlgeriaAlgeriaAlgeriaAlgeriaAmerican SamoaAmerican SamoaAmerican \
+SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican \
+SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican \
+SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican \
+SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican SamoaAmerican \
+SamoaAmerican \
+SamoaAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAnd\
+orraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndorraAndo\
+rraAndorraAndorraAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaA\
+nguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguillaAnguill\
+aAnguillaAnguillaAnguillaAnguillaAnguillaAntigua and BarbudaAntigua and \
+BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and \
+BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and \
+BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and \
+BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and \
+BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and BarbudaAntigua and \
+BarbudaAntigua and BarbudaAntigua and \
+BarbudaArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArgentin\
+aArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArgen\
+tinaArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArgentinaArmeniaArme\
+niaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmen\
+iaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeniaArmeni\
+aArubaArubaArubaArubaArubaArubaArubaArubaArubaArubaArubaArubaArubaArubaArubaAr\
+ubaArubaArubaArubaArubaArubaArubaArubaArubaAustraliaAustraliaAustraliaAustrali\
+aAustraliaAustraliaAustraliaAustraliaAustraliaAustraliaAustraliaAustraliaAustr\
+aliaAustraliaAustraliaAustraliaAustraliaAustraliaAustraliaAustraliaAustraliaAu\
+straliaAustraliaAustraliaAustriaAustriaAustriaAustriaAustriaAustriaAustriaAust\
+riaAustriaAustriaAustriaAustriaAustriaAustriaAustriaAustriaAustriaAustriaAustr\
+iaAustriaAustriaAustriaAustriaAustriaAzerbaijanAzerbaijanAzerbaijanAzerbaijanA\
+zerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaija\
+nAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbaijanAzerbai\
+janAzerbaijanAzerbaijanAzerbaijanAzerbaijanBahamasBahamasBahamasBahamasBahamas\
+BahamasBahamasBahamasBahamasBahamasBahamasBahamasBahamasBahamasBahamasBahamasB\
+ahamasBahamasBahamasBahamasBahamasBahamasBahamasBahamasBahrainBahrainBahrainBa\
+hrainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBah\
+rainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBahrainBangladeshB\
+angladeshBangladeshBangladeshBangladeshBangladeshBangladeshBangladeshBanglades\
+hBangladeshBangladeshBangladeshBangladeshBangladeshBangladeshBangladeshBanglad\
+eshBangladeshBangladeshBangladeshBangladeshBangladeshBangladeshBangladeshBarba\
+dosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBar\
+badosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosBarbadosB\
+arbadosBarbadosBarbadosBarbadosBelarusBelarusBelarusBelarusBelarusBelarusBelar\
+usBelarusBelarusBelarusBelarusBelarusBelarusBelarusBelarusBelarusBelarusBelaru\
+sBelarusBelarusBelarusBelarusBelarusBelarusBelgiumBelgiumBelgiumBelgiumBelgium\
+BelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumB\
+elgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelgiumBelizeBelizeBelizeBeliz\
+eBelizeBelizeBelizeBelizeBelizeBelizeBelizeBelizeBelizeBelizeBelizeBelizeBeliz\
+eBelizeBelizeBelizeBelizeBelizeBelizeBelizeBeninBeninBeninBeninBeninBeninBenin\
+BeninBeninBeninBeninBeninBeninBeninBeninBeninBeninBeninBeninBeninBeninBeninBen\
+inBeninBermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaB\
+ermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaBermudaBe\
+rmudaBermudaBermudaBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhuta\
+nBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhutanBhuta\
+nBhutanBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaB\
+oliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBoliviaBo\
+liviaBoliviaBoliviaCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsCaribbean NetherlandsCaribbean NetherlandsCaribbean \
+NetherlandsBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBosnia and HerzegovinaBosnia and HerzegovinaBosnia and \
+HerzegovinaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaBot\
+swanaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaBotswanaB\
+otswanaBotswanaBotswanaBotswanaBotswanaBotswanaBouvet IslandBouvet \
+IslandBouvet IslandBouvet IslandBouvet IslandBouvet IslandBouvet IslandBouvet \
+IslandBouvet IslandBouvet IslandBouvet IslandBouvet IslandBouvet IslandBouvet \
+IslandBouvet IslandBouvet IslandBouvet IslandBouvet IslandBouvet IslandBouvet \
+IslandBouvet IslandBouvet IslandBouvet IslandBouvet \
+IslandBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazil\
+BrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBrazilBritis\
+h Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean \
+TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish \
+Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean \
+TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish \
+Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean \
+TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish \
+Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean \
+TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish \
+Indian Ocean TerritoryBritish Indian Ocean TerritoryBritish Indian Ocean \
+TerritoryBritish Indian Ocean TerritoryBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin IslandsBritish Virgin IslandsBritish Virgin \
+IslandsBritish Virgin \
+IslandsBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBrune\
+iBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBruneiBulga\
+riaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBul\
+gariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaBulgariaB\
+ulgariaBulgariaBulgariaBulgariaBurkina FasoBurkina FasoBurkina FasoBurkina \
+FasoBurkina FasoBurkina FasoBurkina FasoBurkina FasoBurkina FasoBurkina \
+FasoBurkina FasoBurkina FasoBurkina FasoBurkina FasoBurkina FasoBurkina \
+FasoBurkina FasoBurkina FasoBurkina FasoBurkina FasoBurkina FasoBurkina \
+FasoBurkina FasoBurkina \
+FasoBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBuru\
+ndiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurundiBurun\
+diBurundiBurundiCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCambod\
+iaCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCamb\
+odiaCambodiaCambodiaCambodiaCambodiaCambodiaCambodiaCameroonCameroonCameroonCa\
+meroonCameroonCameroonCameroonCameroonCameroonCameroonCameroonCameroonCameroon\
+CameroonCameroonCameroonCameroonCameroonCameroonCameroonCameroonCameroonCamero\
+onCameroonCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCa\
+nadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCanadaCa\
+pe VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape \
+VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape \
+VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape VerdeCape \
+VerdeCape VerdeCape VerdeCayman IslandsCayman IslandsCayman IslandsCayman \
+IslandsCayman IslandsCayman IslandsCayman IslandsCayman IslandsCayman \
+IslandsCayman IslandsCayman IslandsCayman IslandsCayman IslandsCayman \
+IslandsCayman IslandsCayman IslandsCayman IslandsCayman IslandsCayman \
+IslandsCayman IslandsCayman IslandsCayman IslandsCayman IslandsCayman \
+IslandsCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicCentral African RepublicCentral African RepublicCentral African \
+RepublicChadChadChadChadChadChadChadChadChadChadChadChadChadChadChadChadChadCh\
+adChadChadChadChadChadChadChileChileChileChileChileChileChileChileChileChileCh\
+ileChileChileChileChileChileChileChileChileChileChileChileChileChileChinaChina\
+ChinaChinaChinaChinaChinaChinaChinaChinaChinaChinaChinaChinaChinaChinaChinaChi\
+naChinaChinaChinaChinaChinaChinaChristmas IslandChristmas IslandChristmas \
+IslandChristmas IslandChristmas IslandChristmas IslandChristmas \
+IslandChristmas IslandChristmas IslandChristmas IslandChristmas \
+IslandChristmas IslandChristmas IslandChristmas IslandChristmas \
+IslandChristmas IslandChristmas IslandChristmas IslandChristmas \
+IslandChristmas IslandChristmas IslandChristmas IslandChristmas \
+IslandChristmas IslandCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) IslandsCocos (Keeling) IslandsCocos (Keeling) IslandsCocos \
+(Keeling) \
+IslandsColombiaColombiaColombiaColombiaColombiaColombiaColombiaColombiaColombi\
+aColombiaColombiaColombiaColombiaColombiaColombiaColombiaColombiaColombiaColom\
+biaColombiaColombiaColombiaColombiaColombiaComorosComorosComorosComorosComoros\
+ComorosComorosComorosComorosComorosComorosComorosComorosComorosComorosComorosC\
+omorosComorosComorosComorosComorosComorosComorosComorosCook IslandsCook \
+IslandsCook IslandsCook IslandsCook IslandsCook IslandsCook IslandsCook \
+IslandsCook IslandsCook IslandsCook IslandsCook IslandsCook IslandsCook \
+IslandsCook IslandsCook IslandsCook IslandsCook IslandsCook IslandsCook \
+IslandsCook IslandsCook IslandsCook IslandsCook IslandsCosta RicaCosta \
+RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta \
+RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta \
+RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta RicaCosta \
+RicaCosta \
+RicaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroa\
+tiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroatiaCroat\
+iaCroatiaCroatiaCubaCubaCubaCubaCubaCubaCubaCubaCubaCubaCubaCubaCubaCubaCubaCu\
+baCubaCubaCubaCubaCubaCubaCubaCubaCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCu\
+racaoCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCur\
+acaoCuracaoCuracaoCuracaoCuracaoCuracaoCuracaoCyprusCyprusCyprusCyprusCyprusCy\
+prusCyprusCyprusCyprusCyprusCyprusCyprusCyprusCyprusCyprusCyprusCyprusCyprusCy\
+prusCyprusCyprusCyprusCyprusCyprusCzech RepublicCzech RepublicCzech \
+RepublicCzech RepublicCzech RepublicCzech RepublicCzech RepublicCzech \
+RepublicCzech RepublicCzech RepublicCzech RepublicCzech RepublicCzech \
+RepublicCzech RepublicCzech RepublicCzech RepublicCzech RepublicCzech \
+RepublicCzech RepublicCzech RepublicCzech RepublicCzech RepublicCzech \
+RepublicCzech RepublicDemocratic Republic of the CongoDemocratic Republic of \
+the CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDemocratic Republic of the CongoDemocratic Republic of the \
+CongoDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDen\
+markDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenmarkDenm\
+arkDenmarkDenmarkDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjibo\
+utiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDji\
+boutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDjiboutiDominicaDominicaDominicaD\
+ominicaDominicaDominicaDominicaDominicaDominicaDominicaDominicaDominicaDominic\
+aDominicaDominicaDominicaDominicaDominicaDominicaDominicaDominicaDominicaDomin\
+icaDominicaDominican RepublicDominican RepublicDominican RepublicDominican \
+RepublicDominican RepublicDominican RepublicDominican RepublicDominican \
+RepublicDominican RepublicDominican RepublicDominican RepublicDominican \
+RepublicDominican RepublicDominican RepublicDominican RepublicDominican \
+RepublicDominican RepublicDominican RepublicDominican RepublicDominican \
+RepublicDominican RepublicDominican RepublicDominican RepublicDominican \
+RepublicEast TimorEast TimorEast TimorEast TimorEast TimorEast TimorEast \
+TimorEast TimorEast TimorEast TimorEast TimorEast TimorEast TimorEast \
+TimorEast TimorEast TimorEast TimorEast TimorEast TimorEast TimorEast \
+TimorEast TimorEast TimorEast \
+TimorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcu\
+adorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcuadorEcua\
+dorEcuadorEcuadorEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptE\
+gyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEgyptEl SalvadorEl \
+SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl \
+SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl \
+SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl SalvadorEl \
+SalvadorEl SalvadorEquatorial GuineaEquatorial GuineaEquatorial \
+GuineaEquatorial GuineaEquatorial GuineaEquatorial GuineaEquatorial \
+GuineaEquatorial GuineaEquatorial GuineaEquatorial GuineaEquatorial \
+GuineaEquatorial GuineaEquatorial GuineaEquatorial GuineaEquatorial \
+GuineaEquatorial GuineaEquatorial GuineaEquatorial GuineaEquatorial \
+GuineaEquatorial GuineaEquatorial GuineaEquatorial GuineaEquatorial \
+GuineaEquatorial \
+GuineaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEr\
+itreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEritreaEri\
+treaEritreaEritreaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEsto\
+niaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEstoniaEston\
+iaEstoniaEstoniaEstoniaEstoniaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopia\
+EthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiop\
+iaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaEthiopiaFalkland \
+IslandsFalkland IslandsFalkland IslandsFalkland IslandsFalkland \
+IslandsFalkland IslandsFalkland IslandsFalkland IslandsFalkland \
+IslandsFalkland IslandsFalkland IslandsFalkland IslandsFalkland \
+IslandsFalkland IslandsFalkland IslandsFalkland IslandsFalkland \
+IslandsFalkland IslandsFalkland IslandsFalkland IslandsFalkland \
+IslandsFalkland IslandsFalkland IslandsFalkland IslandsFaroe IslandsFaroe \
+IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe \
+IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe \
+IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe \
+IslandsFaroe IslandsFaroe IslandsFaroe IslandsFaroe \
+IslandsFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFijiFij\
+iFijiFijiFijiFijiFijiFijiFinlandFinlandFinlandFinlandFinlandFinlandFinlandFinl\
+andFinlandFinlandFinlandFinlandFinlandFinlandFinlandFinlandFinlandFinlandFinla\
+ndFinlandFinlandFinlandFinlandFinlandFranceFranceFranceFranceFranceFranceFranc\
+eFranceFranceFranceFranceFranceFranceFranceFranceFranceFranceFranceFranceFranc\
+eFranceFranceFranceFranceFrench GuianaFrench GuianaFrench GuianaFrench \
+GuianaFrench GuianaFrench GuianaFrench GuianaFrench GuianaFrench GuianaFrench \
+GuianaFrench GuianaFrench GuianaFrench GuianaFrench GuianaFrench GuianaFrench \
+GuianaFrench GuianaFrench GuianaFrench GuianaFrench GuianaFrench GuianaFrench \
+GuianaFrench GuianaFrench GuianaFrench PolynesiaFrench PolynesiaFrench \
+PolynesiaFrench PolynesiaFrench PolynesiaFrench PolynesiaFrench \
+PolynesiaFrench PolynesiaFrench PolynesiaFrench PolynesiaFrench \
+PolynesiaFrench PolynesiaFrench PolynesiaFrench PolynesiaFrench \
+PolynesiaFrench PolynesiaFrench PolynesiaFrench PolynesiaFrench \
+PolynesiaFrench PolynesiaFrench PolynesiaFrench PolynesiaFrench \
+PolynesiaFrench PolynesiaFrench Southern and Antarctic LandsFrench Southern \
+and Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic LandsFrench Southern and Antarctic LandsFrench Southern and \
+Antarctic \
+LandsGabonGabonGabonGabonGabonGabonGabonGabonGabonGabonGabonGabonGabonGabonGab\
+onGabonGabonGabonGabonGabonGabonGabonGabonGabonGambiaGambiaGambiaGambiaGambiaG\
+ambiaGambiaGambiaGambiaGambiaGambiaGambiaGambiaGambiaGambiaGambiaGambiaGambiaG\
+ambiaGambiaGambiaGambiaGambiaGambiaGaza StripGaza StripGaza StripGaza \
+StripGaza StripGaza StripGaza StripGaza StripGaza StripGaza StripGaza \
+StripGaza StripGaza StripGaza StripGaza StripGaza StripGaza StripGaza \
+StripGaza StripGaza StripGaza StripGaza StripGaza StripGaza \
+StripGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeo\
+rgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeorgiaGeor\
+giaGeorgiaGeorgiaGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGerma\
+nyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGerman\
+yGermanyGermanyGermanyGermanyGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhan\
+aGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGhanaGibralt\
+arGibraltarGibraltarGibraltarGibraltarGibraltarGibraltarGibraltarGibraltarGibr\
+altarGibraltarGibraltarGibraltarGibraltarGibraltarGibraltarGibraltarGibraltarG\
+ibraltarGibraltarGibraltarGibraltarGibraltarGibraltarGreeceGreeceGreeceGreeceG\
+reeceGreeceGreeceGreeceGreeceGreeceGreeceGreeceGreeceGreeceGreeceGreeceGreeceG\
+reeceGreeceGreeceGreeceGreeceGreeceGreeceGreenlandGreenlandGreenlandGreenlandG\
+reenlandGreenlandGreenlandGreenlandGreenlandGreenlandGreenlandGreenlandGreenla\
+ndGreenlandGreenlandGreenlandGreenlandGreenlandGreenlandGreenlandGreenlandGree\
+nlandGreenlandGreenlandGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenad\
+aGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenadaGrenada\
+GrenadaGrenadaGrenadaGrenadaGrenadaGuadeloupeGuadeloupeGuadeloupeGuadeloupeGua\
+deloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeG\
+uadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuadeloup\
+eGuadeloupeGuadeloupeGuadeloupeGuadeloupeGuamGuamGuamGuamGuamGuamGuamGuamGuamG\
+uamGuamGuamGuamGuamGuamGuamGuamGuamGuamGuamGuamGuamGuamGuamGuatemalaGuatemalaG\
+uatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatema\
+laGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuatemalaGuat\
+emalaGuatemalaGuatemalaGuatemalaGuatemalaGuernseyGuernseyGuernseyGuernseyGuern\
+seyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGue\
+rnseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyGuernseyG\
+uineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaG\
+uineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuineaGuinea-\
+BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-\
+BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-\
+BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-\
+BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-BissauGuinea-\
+BissauGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyana\
+GuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaGuyanaHaitiH\
+aitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHaitiHait\
+iHaitiHaitiHaitiHaitiHaitiHaitiHaitiHondurasHondurasHondurasHondurasHondurasHo\
+ndurasHondurasHondurasHondurasHondurasHondurasHondurasHondurasHondurasHonduras\
+HondurasHondurasHondurasHondurasHondurasHondurasHondurasHondurasHondurasHong \
+KongHong KongHong KongHong KongHong KongHong KongHong KongHong KongHong \
+KongHong KongHong KongHong KongHong KongHong KongHong KongHong KongHong \
+KongHong KongHong KongHong KongHong KongHong KongHong KongHong \
+KongHungaryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHung\
+aryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHungaryHunga\
+ryHungaryHungaryIcelandIcelandIcelandIcelandIcelandIcelandIcelandIcelandIcelan\
+dIcelandIcelandIcelandIcelandIcelandIcelandIcelandIcelandIcelandIcelandIceland\
+IcelandIcelandIcelandIcelandIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndia\
+IndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndiaIndonesi\
+aIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndon\
+esiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIn\
+donesiaIndonesiaIndonesiaIndonesiaIndonesiaIndonesiaIranIranIranIranIranIranIr\
+anIranIranIranIranIranIranIranIranIranIranIranIranIranIranIranIranIranIraqIraq\
+IraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIraqIr\
+aqIraqIraqIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrela\
+ndIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrelandIrelan\
+dIrelandIrelandIrelandIsle of ManIsle of ManIsle of ManIsle of ManIsle of \
+ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of \
+ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of \
+ManIsle of ManIsle of ManIsle of ManIsle of ManIsle of \
+ManIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsr\
+aelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelIsraelItalyItal\
+yItalyItalyItalyItalyItalyItalyItalyItalyItalyItalyItalyItalyItalyItalyItalyIt\
+alyItalyItalyItalyItalyItalyItalyIvory CoastIvory CoastIvory CoastIvory \
+CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory \
+CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory \
+CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory CoastIvory \
+CoastJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJam\
+aicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJamaicaJama\
+icaJamaicaJamaicaJapanJapanJapanJapanJapanJapanJapanJapanJapanJapanJapanJapanJ\
+apanJapanJapanJapanJapanJapanJapanJapanJapanJapanJapanJapanJerseyJerseyJerseyJ\
+erseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJ\
+erseyJerseyJerseyJerseyJerseyJerseyJerseyJerseyJordanJordanJordanJordanJordanJ\
+ordanJordanJordanJordanJordanJordanJordanJordanJordanJordanJordanJordanJordanJ\
+ordanJordanJordanJordanJordanJordanKazakhstanKazakhstanKazakhstanKazakhstanKaz\
+akhstanKazakhstanKazakhstanKazakhstanKazakhstanKazakhstanKazakhstanKazakhstanK\
+azakhstanKazakhstanKazakhstanKazakhstanKazakhstanKazakhstanKazakhstanKazakhsta\
+nKazakhstanKazakhstanKazakhstanKazakhstanKenyaKenyaKenyaKenyaKenyaKenyaKenyaKe\
+nyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenyaKenya\
+KenyaKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiK\
+iribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribatiKiribat\
+iKiribatiKiribatiKiribatiKiribatiKiribatiKosovoKosovoKosovoKosovoKosovoKosovoK\
+osovoKosovoKosovoKosovoKosovoKosovoKosovoKosovoKosovoKosovoKosovoKosovoKosovoK\
+osovoKosovoKosovoKosovoKosovoKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitK\
+uwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitKuwaitK\
+uwaitKuwaitKuwaitKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanK\
+yrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzsta\
+nKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzstanKyrgyzs\
+tanKyrgyzstanKyrgyzstanLaosLaosLaosLaosLaosLaosLaosLaosLaosLaosLaosLaosLaosLao\
+sLaosLaosLaosLaosLaosLaosLaosLaosLaosLaosLatviaLatviaLatviaLatviaLatviaLatviaL\
+atviaLatviaLatviaLatviaLatviaLatviaLatviaLatviaLatviaLatviaLatviaLatviaLatviaL\
+atviaLatviaLatviaLatviaLatviaLebanonLebanonLebanonLebanonLebanonLebanonLebanon\
+LebanonLebanonLebanonLebanonLebanonLebanonLebanonLebanonLebanonLebanonLebanonL\
+ebanonLebanonLebanonLebanonLebanonLebanonLesothoLesothoLesothoLesothoLesothoLe\
+sothoLesothoLesothoLesothoLesothoLesothoLesothoLesothoLesothoLesothoLesothoLes\
+othoLesothoLesothoLesothoLesothoLesothoLesothoLesothoLiberiaLiberiaLiberiaLibe\
+riaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiber\
+iaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLiberiaLibyaLibyaLib\
+yaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaLibyaL\
+ibyaLibyaLibyaLibyaLibyaLibyaLiechtensteinLiechtensteinLiechtensteinLiechtenst\
+einLiechtensteinLiechtensteinLiechtensteinLiechtensteinLiechtensteinLiechtenst\
+einLiechtensteinLiechtensteinLiechtensteinLiechtensteinLiechtensteinLiechtenst\
+einLiechtensteinLiechtensteinLiechtensteinLiechtensteinLiechtensteinLiechtenst\
+einLiechtensteinLiechtensteinLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLith\
+uaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaL\
+ithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuaniaLithuan\
+iaLithuaniaLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembo\
+urgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxem\
+bourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLuxembourgLux\
+embourgLuxembourgMacauMacauMacauMacauMacauMacauMacauMacauMacauMacauMacauMacauM\
+acauMacauMacauMacauMacauMacauMacauMacauMacauMacauMacauMacauNorth \
+MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth \
+MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth \
+MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth \
+MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth MacedoniaNorth \
+MacedoniaNorth MacedoniaNorth MacedoniaNorth \
+MacedoniaMadagascarMadagascarMadagascarMadagascarMadagascarMadagascarMadagasca\
+rMadagascarMadagascarMadagascarMadagascarMadagascarMadagascarMadagascarMadagas\
+carMadagascarMadagascarMadagascarMadagascarMadagascarMadagascarMadagascarMadag\
+ascarMadagascarMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMal\
+awiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMalawiMal\
+awiMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMal\
+aysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaMalaysiaM\
+alaysiaMalaysiaMalaysiaMalaysiaMalaysiaMaldivesMaldivesMaldivesMaldivesMaldive\
+sMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldi\
+vesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMaldivesMal\
+iMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliMaliM\
+aliMaliMaliMaliMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMal\
+taMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMaltaMarshall \
+IslandsMarshall IslandsMarshall IslandsMarshall IslandsMarshall \
+IslandsMarshall IslandsMarshall IslandsMarshall IslandsMarshall \
+IslandsMarshall IslandsMarshall IslandsMarshall IslandsMarshall \
+IslandsMarshall IslandsMarshall IslandsMarshall IslandsMarshall \
+IslandsMarshall IslandsMarshall IslandsMarshall IslandsMarshall \
+IslandsMarshall IslandsMarshall IslandsMarshall \
+IslandsMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueM\
+artiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqu\
+eMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartiniqueMartini\
+queMartiniqueMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauri\
+taniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMau\
+ritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaMauritaniaM\
+auritaniaMauritaniaMauritiusMauritiusMauritiusMauritiusMauritiusMauritiusMauri\
+tiusMauritiusMauritiusMauritiusMauritiusMauritiusMauritiusMauritiusMauritiusMa\
+uritiusMauritiusMauritiusMauritiusMauritiusMauritiusMauritiusMauritiusMauritiu\
+sMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotte\
+MayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteMayotteM\
+ayotteMayotteMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexic\
+oMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexicoMexic\
+oMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicrone\
+siaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicro\
+nesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMicronesiaMic\
+ronesiaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaM\
+oldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMoldovaMo\
+ldovaMoldovaMoldovaMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonac\
+oMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonacoMonac\
+oMonacoMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongoli\
+aMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongoliaMongo\
+liaMongoliaMongoliaMongoliaMongoliaMongoliaMontenegroMontenegroMontenegroMonte\
+negroMontenegroMontenegroMontenegroMontenegroMontenegroMontenegroMontenegroMon\
+tenegroMontenegroMontenegroMontenegroMontenegroMontenegroMontenegroMontenegroM\
+ontenegroMontenegroMontenegroMontenegroMontenegroMontserratMontserratMontserra\
+tMontserratMontserratMontserratMontserratMontserratMontserratMontserratMontser\
+ratMontserratMontserratMontserratMontserratMontserratMontserratMontserratMonts\
+erratMontserratMontserratMontserratMontserratMontserratMoroccoMoroccoMoroccoMo\
+roccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMor\
+occoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMoroccoMozambiqueM\
+ozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqu\
+eMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambi\
+queMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMozambiqueMyanm\
+arMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanma\
+rMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmarMyanmar\
+MyanmarNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaN\
+amibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNamibiaNa\
+mibiaNamibiaNamibiaNauruNauruNauruNauruNauruNauruNauruNauruNauruNauruNauruNaur\
+uNauruNauruNauruNauruNauruNauruNauruNauruNauruNauruNauruNauruNepalNepalNepalNe\
+palNepalNepalNepalNepalNepalNepalNepalNepalNepalNepalNepalNepalNepalNepalNepal\
+NepalNepalNepalNepalNepalNetherlandsNetherlandsNetherlandsNetherlandsNetherlan\
+dsNetherlandsNetherlandsNetherlandsNetherlandsNetherlandsNetherlandsNetherland\
+sNetherlandsNetherlandsNetherlandsNetherlandsNetherlandsNetherlandsNetherlands\
+NetherlandsNetherlandsNetherlandsNetherlandsNetherlandsNew CaledoniaNew \
+CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew \
+CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew \
+CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew \
+CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew CaledoniaNew ZealandNew \
+ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew \
+ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew \
+ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew ZealandNew \
+ZealandNew \
+ZealandNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaragu\
+aNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicar\
+aguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNicaraguaNigerNigerN\
+igerNigerNigerNigerNigerNigerNigerNigerNigerNigerNigerNigerNigerNigerNigerNige\
+rNigerNigerNigerNigerNigerNigerNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNiger\
+iaNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNigeri\
+aNigeriaNigeriaNigeriaNigeriaNigeriaNigeriaNiueNiueNiueNiueNiueNiueNiueNiueNiu\
+eNiueNiueNiueNiueNiueNiueNiueNiueNiueNiueNiueNiueNiueNiueNiueNorfolk \
+IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk \
+IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk \
+IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk \
+IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk IslandNorfolk \
+IslandNorfolk IslandNorfolk IslandNorfolk IslandNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorthern Mariana \
+IslandsNorthern Mariana IslandsNorthern Mariana IslandsNorth KoreaNorth \
+KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth \
+KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth \
+KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth KoreaNorth \
+KoreaNorth \
+KoreaNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayN\
+orwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayNorwayOmanOma\
+nOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanOmanO\
+manOmanOmanPakistanPakistanPakistanPakistanPakistanPakistanPakistanPakistanPak\
+istanPakistanPakistanPakistanPakistanPakistanPakistanPakistanPakistanPakistanP\
+akistanPakistanPakistanPakistanPakistanPakistanPalauPalauPalauPalauPalauPalauP\
+alauPalauPalauPalauPalauPalauPalauPalauPalauPalauPalauPalauPalauPalauPalauPala\
+uPalauPalauPalestinePalestinePalestinePalestinePalestinePalestinePalestinePale\
+stinePalestinePalestinePalestinePalestinePalestinePalestinePalestinePalestineP\
+alestinePalestinePalestinePalestinePalestinePalestinePalestinePalestinePanamaP\
+anamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaP\
+anamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPanamaPapua New \
+GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua \
+New GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua New \
+GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua \
+New GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua New \
+GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua New GuineaPapua \
+New GuineaParaguayParaguayParaguayParaguayParaguayParaguayParaguayParaguayPara\
+guayParaguayParaguayParaguayParaguayParaguayParaguayParaguayParaguayParaguayPa\
+raguayParaguayParaguayParaguayParaguayParaguayPeruPeruPeruPeruPeruPeruPeruPeru\
+PeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPhilippinesPhi\
+lippinesPhilippinesPhilippinesPhilippinesPhilippinesPhilippinesPhilippinesPhil\
+ippinesPhilippinesPhilippinesPhilippinesPhilippinesPhilippinesPhilippinesPhili\
+ppinesPhilippinesPhilippinesPhilippinesPhilippinesPhilippinesPhilippinesPhilip\
+pinesPhilippinesPitcairn IslandsPitcairn IslandsPitcairn IslandsPitcairn \
+IslandsPitcairn IslandsPitcairn IslandsPitcairn IslandsPitcairn \
+IslandsPitcairn IslandsPitcairn IslandsPitcairn IslandsPitcairn \
+IslandsPitcairn IslandsPitcairn IslandsPitcairn IslandsPitcairn \
+IslandsPitcairn IslandsPitcairn IslandsPitcairn IslandsPitcairn \
+IslandsPitcairn IslandsPitcairn IslandsPitcairn IslandsPitcairn \
+IslandsPolandPolandPolandPolandPolandPolandPolandPolandPolandPolandPolandPolan\
+dPolandPolandPolandPolandPolandPolandPolandPolandPolandPolandPolandPolandPortu\
+galPortugalPortugalPortugalPortugalPortugalPortugalPortugalPortugalPortugalPor\
+tugalPortugalPortugalPortugalPortugalPortugalPortugalPortugalPortugalPortugalP\
+ortugalPortugalPortugalPortugalPuerto RicoPuerto RicoPuerto RicoPuerto \
+RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto \
+RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto \
+RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto RicoPuerto \
+RicoQatarQatarQatarQatarQatarQatarQatarQatarQatarQatarQatarQatarQatarQatarQata\
+rQatarQatarQatarQatarQatarQatarQatarQatarQatarRepublic of the CongoRepublic \
+of the CongoRepublic of the CongoRepublic of the CongoRepublic of the \
+CongoRepublic of the CongoRepublic of the CongoRepublic of the CongoRepublic \
+of the CongoRepublic of the CongoRepublic of the CongoRepublic of the \
+CongoRepublic of the CongoRepublic of the CongoRepublic of the CongoRepublic \
+of the CongoRepublic of the CongoRepublic of the CongoRepublic of the \
+CongoRepublic of the CongoRepublic of the CongoRepublic of the CongoRepublic \
+of the CongoRepublic of the \
+CongoR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]\
+unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]\
+unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]\
+unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]\
+unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]unionR\[EAcute]\
+unionRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRom\
+aniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRomaniaRoma\
+niaRomaniaRomaniaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaR\
+ussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaRussiaR\
+ussiaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaR\
+wandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaRwandaSaint \
+BarthelemySaint BarthelemySaint BarthelemySaint BarthelemySaint \
+BarthelemySaint BarthelemySaint BarthelemySaint BarthelemySaint \
+BarthelemySaint BarthelemySaint BarthelemySaint BarthelemySaint \
+BarthelemySaint BarthelemySaint BarthelemySaint BarthelemySaint \
+BarthelemySaint BarthelemySaint BarthelemySaint BarthelemySaint \
+BarthelemySaint BarthelemySaint BarthelemySaint BarthelemySaint Helena, \
+Ascension and Tristan da CunhaSaint Helena, Ascension and Tristan da \
+CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, Ascension and \
+Tristan da CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, \
+Ascension and Tristan da CunhaSaint Helena, Ascension and Tristan da \
+CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, Ascension and \
+Tristan da CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, \
+Ascension and Tristan da CunhaSaint Helena, Ascension and Tristan da \
+CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, Ascension and \
+Tristan da CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, \
+Ascension and Tristan da CunhaSaint Helena, Ascension and Tristan da \
+CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, Ascension and \
+Tristan da CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, \
+Ascension and Tristan da CunhaSaint Helena, Ascension and Tristan da \
+CunhaSaint Helena, Ascension and Tristan da CunhaSaint Helena, Ascension and \
+Tristan da CunhaSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and \
+NevisSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and NevisSaint \
+Kitts and NevisSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and \
+NevisSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and NevisSaint \
+Kitts and NevisSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and \
+NevisSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and NevisSaint \
+Kitts and NevisSaint Kitts and NevisSaint Kitts and NevisSaint Kitts and \
+NevisSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint \
+LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint \
+LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint LuciaSaint \
+LuciaSaint LuciaSaint LuciaSaint LuciaSaint MartinSaint MartinSaint \
+MartinSaint MartinSaint MartinSaint MartinSaint MartinSaint MartinSaint \
+MartinSaint MartinSaint MartinSaint MartinSaint MartinSaint MartinSaint \
+MartinSaint MartinSaint MartinSaint MartinSaint MartinSaint MartinSaint \
+MartinSaint MartinSaint MartinSaint MartinSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Pierre and MiquelonSaint \
+Pierre and MiquelonSaint Pierre and MiquelonSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the GrenadinesSaint Vincent and the \
+GrenadinesSaint Vincent and the \
+GrenadinesSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSam\
+oaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSamoaSan MarinoSan MarinoSan \
+MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan \
+MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan \
+MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoSan MarinoS\
+\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\
+\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\
+\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\
+\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\
+\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\
+\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\
+\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\
+\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\
+\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\
+\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\
+\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\
+\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\
+\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\
+\[IAcute]ncipeS\[ATilde]o Tom\[EAcute] and Pr\[IAcute]ncipeS\[ATilde]o Tom\
+\[EAcute] and Pr\[IAcute]ncipeSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi \
+ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi \
+ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi \
+ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi ArabiaSaudi \
+ArabiaSaudi ArabiaSaudi \
+ArabiaSenegalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSe\
+negalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSenegalSen\
+egalSenegalSenegalSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbia\
+SerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbiaSerbia\
+SerbiaSeychellesSeychellesSeychellesSeychellesSeychellesSeychellesSeychellesSe\
+ychellesSeychellesSeychellesSeychellesSeychellesSeychellesSeychellesSeychelles\
+SeychellesSeychellesSeychellesSeychellesSeychellesSeychellesSeychellesSeychell\
+esSeychellesSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra \
+LeoneSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra \
+LeoneSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra \
+LeoneSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra LeoneSierra \
+LeoneSierra \
+LeoneSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeS\
+ingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSingapo\
+reSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSingaporeSint \
+MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint \
+MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint \
+MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint \
+MaartenSint MaartenSint MaartenSint MaartenSint MaartenSint \
+MaartenSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovaki\
+aSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSlova\
+kiaSlovakiaSlovakiaSlovakiaSlovakiaSlovakiaSloveniaSloveniaSloveniaSloveniaSlo\
+veniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaS\
+loveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveniaSloveni\
+aSolomon IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon \
+IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon \
+IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon \
+IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon \
+IslandsSolomon IslandsSolomon IslandsSolomon IslandsSolomon \
+IslandsSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaS\
+omaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSomaliaSo\
+maliaSomaliaSomaliaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth \
+AfricaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth \
+AfricaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth \
+AfricaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth AfricaSouth \
+AfricaSouth AfricaSouth Georgia and the South Sandwich IslandsSouth Georgia \
+and the South Sandwich IslandsSouth Georgia and the South Sandwich \
+IslandsSouth Georgia and the South Sandwich IslandsSouth Georgia and the \
+South Sandwich IslandsSouth Georgia and the South Sandwich IslandsSouth \
+Georgia and the South Sandwich IslandsSouth Georgia and the South Sandwich \
+IslandsSouth Georgia and the South Sandwich IslandsSouth Georgia and the \
+South Sandwich IslandsSouth Georgia and the South Sandwich IslandsSouth \
+Georgia and the South Sandwich IslandsSouth Georgia and the South Sandwich \
+IslandsSouth Georgia and the South Sandwich IslandsSouth Georgia and the \
+South Sandwich IslandsSouth Georgia and the South Sandwich IslandsSouth \
+Georgia and the South Sandwich IslandsSouth Georgia and the South Sandwich \
+IslandsSouth Georgia and the South Sandwich IslandsSouth Georgia and the \
+South Sandwich IslandsSouth Georgia and the South Sandwich IslandsSouth \
+Georgia and the South Sandwich IslandsSouth Georgia and the South Sandwich \
+IslandsSouth Georgia and the South Sandwich IslandsSouth KoreaSouth \
+KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth \
+KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth \
+KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth KoreaSouth \
+KoreaSouth KoreaSouth SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth \
+SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth \
+SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth SudanSouth \
+SudanSouth SudanSouth SudanSouth SudanSouth \
+SudanSpainSpainSpainSpainSpainSpainSpainSpainSpainSpainSpainSpainSpainSpainSpa\
+inSpainSpainSpainSpainSpainSpainSpainSpainSpainSri LankaSri LankaSri LankaSri \
+LankaSri LankaSri LankaSri LankaSri LankaSri LankaSri LankaSri LankaSri \
+LankaSri LankaSri LankaSri LankaSri LankaSri LankaSri LankaSri LankaSri \
+LankaSri LankaSri LankaSri LankaSri \
+LankaSudanSudanSudanSudanSudanSudanSudanSudanSudanSudanSudanSudanSudanSudanSud\
+anSudanSudanSudanSudanSudanSudanSudanSudanSudanSurinameSurinameSurinameSurinam\
+eSurinameSurinameSurinameSurinameSurinameSurinameSurinameSurinameSurinameSurin\
+ameSurinameSurinameSurinameSurinameSurinameSurinameSurinameSurinameSurinameSur\
+inameSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardS\
+valbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbardSvalbar\
+dSvalbardSvalbardSvalbardSvalbardSvalbardEswatiniEswatiniEswatiniEswatiniEswat\
+iniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEsw\
+atiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniEswatiniS\
+wedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenS\
+wedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwedenSwitzerlandSw\
+itzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwi\
+tzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwit\
+zerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitzerlandSwitz\
+erlandSwitzerlandSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaS\
+yriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaSyriaTaiwanTaiwanTaiwanT\
+aiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanT\
+aiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTaiwanTajikistanTajikistanTajikistanT\
+ajikistanTajikistanTajikistanTajikistanTajikistanTajikistanTajikistanTajikista\
+nTajikistanTajikistanTajikistanTajikistanTajikistanTajikistanTajikistanTajikis\
+tanTajikistanTajikistanTajikistanTajikistanTajikistanTanzaniaTanzaniaTanzaniaT\
+anzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzani\
+aTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanzaniaTanza\
+niaTanzaniaThailandThailandThailandThailandThailandThailandThailandThailandTha\
+ilandThailandThailandThailandThailandThailandThailandThailandThailandThailandT\
+hailandThailandThailandThailandThailandThailandTogoTogoTogoTogoTogoTogoTogoTog\
+oTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTogoTokelauTokela\
+uTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelau\
+TokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauTokelauT\
+ongaTongaTongaTongaTongaTongaTongaTongaTongaTongaTongaTongaTongaTongaTongaTong\
+aTongaTongaTongaTongaTongaTongaTongaTongaTrinidad and TobagoTrinidad and \
+TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and \
+TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and \
+TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and \
+TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and \
+TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and TobagoTrinidad and \
+TobagoTrinidad and TobagoTrinidad and \
+TobagoTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTu\
+nisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTunisiaTun\
+isiaTunisiaTunisiaTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkey\
+TurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkeyTurkey\
+TurkeyTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistan\
+TurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkme\
+nistanTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistan\
+TurkmenistanTurkmenistanTurkmenistanTurkmenistanTurkmenistanTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTurks and Caicos IslandsTurks and Caicos \
+IslandsTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuval\
+uTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluTuvaluUgand\
+aUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgand\
+aUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUgandaUkraineUkraineUkr\
+aineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkra\
+ineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUkraineUnite\
+d Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited Arab \
+EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited \
+Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited Arab \
+EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited \
+Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited Arab \
+EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited \
+Arab EmiratesUnited Arab EmiratesUnited Arab EmiratesUnited KingdomUnited \
+KingdomUnited KingdomUnited KingdomUnited KingdomUnited KingdomUnited \
+KingdomUnited KingdomUnited KingdomUnited KingdomUnited KingdomUnited \
+KingdomUnited KingdomUnited KingdomUnited KingdomUnited KingdomUnited \
+KingdomUnited KingdomUnited KingdomUnited KingdomUnited KingdomUnited \
+KingdomUnited KingdomUnited KingdomUnited StatesUnited StatesUnited \
+StatesUnited StatesUnited StatesUnited StatesUnited StatesUnited StatesUnited \
+StatesUnited StatesUnited StatesUnited StatesUnited StatesUnited StatesUnited \
+StatesUnited StatesUnited StatesUnited StatesUnited StatesUnited StatesUnited \
+StatesUnited StatesUnited StatesUnited StatesUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Minor Outlying \
+IslandsUnited States Minor Outlying IslandsUnited States Virgin IslandsUnited \
+States Virgin IslandsUnited States Virgin IslandsUnited States Virgin \
+IslandsUnited States Virgin IslandsUnited States Virgin IslandsUnited States \
+Virgin IslandsUnited States Virgin IslandsUnited States Virgin IslandsUnited \
+States Virgin IslandsUnited States Virgin IslandsUnited States Virgin \
+IslandsUnited States Virgin IslandsUnited States Virgin IslandsUnited States \
+Virgin IslandsUnited States Virgin IslandsUnited States Virgin IslandsUnited \
+States Virgin IslandsUnited States Virgin IslandsUnited States Virgin \
+IslandsUnited States Virgin IslandsUnited States Virgin IslandsUnited States \
+Virgin IslandsUnited States Virgin \
+IslandsUruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayU\
+ruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayUruguayUr\
+uguayUruguayUruguayUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbekista\
+nUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbekis\
+tanUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbekistanUzbek\
+istanUzbekistanUzbekistanVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanu\
+atuVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanuatuVanua\
+tuVanuatuVanuatuVanuatuVanuatuVanuatuVatican CityVatican CityVatican \
+CityVatican CityVatican CityVatican CityVatican CityVatican CityVatican \
+CityVatican CityVatican CityVatican CityVatican CityVatican CityVatican \
+CityVatican CityVatican CityVatican CityVatican CityVatican CityVatican \
+CityVatican CityVatican CityVatican \
+CityVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVe\
+nezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuel\
+aVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVenezuelaVietnamVietnam\
+VietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamV\
+ietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamVietnamWa\
+llis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWallis and Futuna IslandsWallis and Futuna IslandsWallis and Futuna \
+IslandsWest BankWest BankWest BankWest BankWest BankWest BankWest BankWest \
+BankWest BankWest BankWest BankWest BankWest BankWest BankWest BankWest \
+BankWest BankWest BankWest BankWest BankWest BankWest BankWest BankWest \
+BankWestern SaharaWestern SaharaWestern SaharaWestern SaharaWestern \
+SaharaWestern SaharaWestern SaharaWestern SaharaWestern SaharaWestern \
+SaharaWestern SaharaWestern SaharaWestern SaharaWestern SaharaWestern \
+SaharaWestern SaharaWestern SaharaWestern SaharaWestern SaharaWestern \
+SaharaWestern SaharaWestern SaharaWestern SaharaWestern \
+SaharaYemenYemenYemenYemenYemenYemenYemenYemenYemenYemenYemenYemenYemenYemenYe\
+menYemenYemenYemenYemenYemenYemenYemenYemenYemenZambiaZambiaZambiaZambiaZambia\
+ZambiaZambiaZambiaZambiaZambiaZambiaZambiaZambiaZambiaZambiaZambiaZambiaZambia\
+ZambiaZambiaZambiaZambiaZambiaZambiaZimbabweZimbabweZimbabweZimbabweZimbabweZi\
+mbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabwe\
+ZimbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabweZimbabwe"}, \
+{}, None}, "ElementType" -> "String"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJztzDkRwgAUBcBPFQnUWEICAgCn3PcVCEQHz0Zmtth2J7PFdD6qquW4atVU
+rWMT29jFPg5xjFOc4xLXuMU9HvGMV7Txjk908Y1f9I3f7/f7/X6/3+/3+/1+
+v9/v9/v9fr/f7/f7/X6/3+/3+/1+v9/v9/v9fr/f7/f7/X6/3+/3+/1+v9/v
+9/v9fr/f7/f7/X6/3+/3+/1+v9/v9w/n/wPBiKiP
+                 "], {}, None}, "ElementType" -> "Integer64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJzt0DuOFTEQBdAXEMECiNmBXXb5s4SRiFgCARIRSMP+hZnup1kEp6O+7c+t
+Pl++//r24/fnx+P1w+Px+Prz9c/Lx/PSMmqvq4zyFmPVlrPO7Nfqipyl9rbf
+Ys8ou49Vr5gRfe0x7ziitMiR9+ax/92zYsVb3LPPtUZd8+XTibXUsmPP0teV
+o9dRM2aLK+fKMcbKHFeeq2TZK8qd9y5n757zOh9nynGuOI137qc/3s/v2npE
+HT2vvGodOaPtZ57Zeo6+73lOXYuI8Zx3zb37eXZ59meeHyh5z9sj9/nWe73z
+6Y/e1rzXT1UrWQ8Sd+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPnzp07d+7cuXPn
+zp07d+7cuXPnzp07d+7/g/tfylH2lQ==
+                 "], {}, None}, "ElementType" -> "Integer64"|>]}}]|>|>], 
+     Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", HeaderSize -> {3, Automatic}, 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {1 -> String, 2 -> Number, 3 -> Number}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Integer64TabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 16, 2 -> 6, 3 -> 11}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {1 -> {3, 28}, 2 -> {3, 6}, 3 -> {3, 11}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{
+  3.9604745444469547`*^9, {3.960474613075556*^9, 3.9604746412300997`*^9}, 
+   3.960475511264841*^9, 3.960475815580645*^9, 3.9604769327413588`*^9, 
+   3.960537720748849*^9, {3.960543446154129*^9, 3.960543471947979*^9}, {
+   3.96054395300991*^9, 3.960543956758218*^9}, 3.960544023478669*^9},
+ CellLabel->"Out[8]=",ExpressionUUID->"62f38bef-344a-4b9d-99da-690b74aaa247"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Trade Dataset", "Title",
+ CellChangeTimes->{{3.960385149320277*^9, 
+  3.960385151622242*^9}},ExpressionUUID->"3e118815-e52a-465a-aabd-\
+2fb352e64d4e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"tradeData", "=", 
+  RowBox[{"Module", "[", "\n", "\t", 
+   RowBox[{
+    RowBox[{"{", "\n", "\t\t", 
+     RowBox[{
+     "importedData", ",", "tabularData", ",", "relevantData", ",", 
+      "sortedData", ",", "\n", "\t\t", "step1", ",", "step2", ",", 
+      "normalData", ",", "exportsFOBRows", ",", "cleanedExports", ",", 
+      "joinedExportsRows", ",", "exportsImportsData", ",", "\n", "\t\t", 
+      "step3", ",", "step4", ",", "step5", ",", "pivotedColumnsData", ",", 
+      "step6", ",", "tradeBalanceData", ",", "step7", ",", "step8", ",", 
+      "result"}], "\n", "\t", "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"importedData", "=", 
+      RowBox[{
+      "Import", 
+       "[", "\"\</Users/Leonardo/Desktop/WSRP Project \
+Time/Data/used-data/trade-dataset.csv\>\"", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"tabularData", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{"importedData", ",", "\"\<Rows\>\"", ",", 
+        RowBox[{"<|", 
+         RowBox[{"\"\<HeaderRows\>\"", "->", "1"}], "|>"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"relevantData", "=", 
+      RowBox[{"DeleteColumns", "[", 
+       RowBox[{"tabularData", ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<DATASET\>\"", ",", "\"\<SERIES_CODE\>\"", 
+          ",", "\"\<OBS_MEASURE\>\"", ",", "\"\<FREQUENCY\>\"", 
+          ",", "\"\<SCALE\>\""}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"sortedData", "=", 
+      RowBox[{"SortBy", "[", 
+       RowBox[{"relevantData", ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<COUNTRY\>\"", ",", "\"\<INDICATOR\>\"", 
+          ",", "\"\<COUNTERPART_COUNTRY\>\""}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step1", "=", 
+      RowBox[{"RenameColumns", "[", 
+       RowBox[{"sortedData", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\"\<COUNTRY\>\"", "->", "\"\<Country\>\""}], ",", 
+          RowBox[{"\"\<INDICATOR\>\"", "->", "\"\<Indicator\>\""}], ",", 
+          
+          RowBox[{"\"\<COUNTERPART_COUNTRY\>\"", 
+           "->", "\"\<CounterpartCountry\>\""}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step2", "=", 
+      RowBox[{"TransformColumns", "[", 
+       RowBox[{"step1", ",", 
+        RowBox[{"\"\<Indicator\>\"", "->", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"#", "[", "\"\<Indicator\>\"", "]"}], 
+              "===", "\"\<Exports of goods, Free on board (FOB), US \
+dollar\>\""}], ",", "\"\<Exports\>\"", ",", 
+             RowBox[{"#", "[", "\"\<Indicator\>\"", "]"}]}], "]"}], "&"}], 
+          ")"}]}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"normalData", "=", 
+      RowBox[{"Normal", "[", "step2", "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"exportsFOBRows", "=", 
+      RowBox[{"Select", "[", 
+       RowBox[{"normalData", ",", 
+        RowBox[{
+         RowBox[{"#Indicator", "===", "\"\<Exports\>\""}], "&"}]}], "]"}]}], ";",
+      "\[IndentingNewLine]", 
+     RowBox[{"cleanedExports", "=", 
+      RowBox[{"Map", "[", 
+       RowBox[{
+        RowBox[{"Function", "[", 
+         RowBox[{"assoc", ",", 
+          RowBox[{
+           RowBox[{"Association", "[", 
+            RowBox[{
+             RowBox[{"\"\<Country\>\"", "->", 
+              RowBox[{"assoc", "[", "\"\<CounterpartCountry\>\"", "]"}]}], ",", 
+             RowBox[{"\"\<Indicator\>\"", "->", "\"\<Imports\>\""}], ",", 
+             RowBox[{"\"\<CounterpartCountry\>\"", "->", 
+              RowBox[{"assoc", "[", "\"\<Country\>\"", "]"}]}]}], "]"}], "~", 
+           "Join", "~", 
+           RowBox[{"KeyDrop", "[", 
+            RowBox[{"assoc", ",", 
+             RowBox[{"{", 
+              
+              RowBox[{"\"\<Country\>\"", ",", "\"\<Indicator\>\"", 
+               ",", "\"\<CounterpartCountry\>\""}], "}"}]}], "]"}]}]}], "]"}],
+         ",", "exportsFOBRows"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"joinedExportsRows", "=", 
+      RowBox[{"Join", "[", 
+       RowBox[{"normalData", ",", "cleanedExports"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"exportsImportsData", "=", 
+      RowBox[{"SortBy", "[", 
+       RowBox[{
+        RowBox[{"Select", "[", 
+         RowBox[{
+          RowBox[{"ToTabular", "[", 
+           RowBox[{"joinedExportsRows", ",", "\"\<Rows\>\""}], "]"}], ",", 
+          RowBox[{
+           RowBox[{"Or", "[", 
+            RowBox[{
+             RowBox[{"#Indicator", "===", "\"\<Exports\>\""}], ",", 
+             RowBox[{"#Indicator", "===", "\"\<Imports\>\""}]}], "]"}], 
+           "&"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<Country\>\"", ",", "\"\<Indicator\>\"", 
+          ",", "\"\<CounterpartCountry\>\""}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step3", "=", 
+      RowBox[{"Normal", "[", "exportsImportsData", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step4", "=", 
+      RowBox[{"Sort", "@", 
+       RowBox[{"Select", "[", 
+        RowBox[{
+         RowBox[{"Keys", "[", 
+          RowBox[{"First", "@", "step3"}], "]"}], ",", "NumericQ"}], 
+        "]"}]}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"step5", "=", 
+      RowBox[{"PivotFromColumns", "[", 
+       RowBox[{"exportsImportsData", ",", 
+        RowBox[{"step4", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<Year\>\"", ",", "\"\<Value\>\""}], "}"}]}]}], "]"}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"pivotedColumnsData", "=", 
+      RowBox[{"PivotToColumns", "[", 
+       RowBox[{"step5", ",", 
+        RowBox[{"\"\<Indicator\>\"", "->", "\"\<Value\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step6", "=", 
+      RowBox[{"RenameColumns", "[", 
+       RowBox[{"pivotedColumnsData", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"ExtendedKey", "[", "\"\<Exports\>\"", "]"}], 
+           "->", "\"\<Exports\>\""}], ",", 
+          RowBox[{
+           RowBox[{"ExtendedKey", "[", "\"\<Imports\>\"", "]"}], 
+           "->", "\"\<Imports\>\""}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"tradeBalanceData", "=", 
+      RowBox[{"TransformColumns", "[", 
+       RowBox[{"step6", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\"\<Year\>\"", "->", 
+           RowBox[{"Function", "[", 
+            RowBox[{"Round", "[", "#Year", "]"}], "]"}]}], ",", 
+          RowBox[{"\"\<TradeBalanceCounterpartCountry\>\"", "->", 
+           RowBox[{"Function", "[", 
+            RowBox[{"#Exports", "-", "#Imports"}], "]"}]}]}], "}"}]}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"step7", "=", 
+      RowBox[{
+       RowBox[{"Normal", "[", "tradeBalanceData", "]"}], "/.", " ", 
+       RowBox[{
+        RowBox[{"Missing", "[", "_", "]"}], "->", "0"}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step8", "=", 
+      RowBox[{"GroupBy", "[", 
+       RowBox[{"step7", ",", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"#Country", ",", "#Year"}], "}"}], "&"}], ",", 
+        RowBox[{
+         RowBox[{"Total", "[", 
+          RowBox[{
+           RowBox[{"#TradeBalanceCounterpartCountry", "&"}], "/@", "#"}], 
+          "]"}], "&"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"result", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{
+        RowBox[{"Map", "[", 
+         RowBox[{
+          RowBox[{"Function", "[", 
+           RowBox[{"row", ",", 
+            RowBox[{"row", "~", "Join", "~", 
+             RowBox[{"<|", 
+              RowBox[{"\"\<TradeBalance\>\"", "->", 
+               RowBox[{"step8", "[", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"row", "[", "\"\<Country\>\"", "]"}], ",", 
+                  RowBox[{"row", "[", "\"\<Year\>\"", "]"}]}], "}"}], "]"}]}],
+               "|>"}]}]}], "]"}], ",", "step7"}], "]"}], 
+        ",", "\"\<Rows\>\""}], "]"}]}], ";", "\[IndentingNewLine]", 
+     "result"}]}], "]"}]}]], "Code",
+ CellChangeTimes->{{3.960477132679566*^9, 3.960477163285948*^9}, 
+   3.9604772019701433`*^9, {3.960477431131462*^9, 3.9604775305686817`*^9}, {
+   3.960477576732135*^9, 3.9604776163176813`*^9}, {3.960477651125207*^9, 
+   3.9604777198401403`*^9}, {3.960477768632209*^9, 3.960477769171294*^9}, {
+   3.960477864876392*^9, 3.960477931441457*^9}, {3.9604779788224983`*^9, 
+   3.960477998760241*^9}, {3.960478060516624*^9, 3.960478125275105*^9}, {
+   3.960478166377417*^9, 3.960478191516364*^9}, {3.960478235609928*^9, 
+   3.960478273349094*^9}, {3.9604783215716743`*^9, 3.96047833151851*^9}, {
+   3.960478431552*^9, 3.960478476424827*^9}, {3.960478850272751*^9, 
+   3.9604789415753736`*^9}, {3.960478987814887*^9, 3.960479053122765*^9}, 
+   3.960479659436742*^9, {3.960479735336467*^9, 3.960479745202083*^9}, {
+   3.9604798251531677`*^9, 3.9604798644118557`*^9}, 3.9604799273309593`*^9, 
+   3.9604800790439453`*^9, {3.96048012111318*^9, 3.960480122138945*^9}, {
+   3.960480163500197*^9, 3.960480231945939*^9}, 3.960538385491885*^9, {
+   3.960539942607061*^9, 3.960539958140142*^9}, {3.960540019549362*^9, 
+   3.960540020613967*^9}, {3.9605405225780067`*^9, 3.960540545408271*^9}, {
+   3.960543600055743*^9, 3.960543601196218*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"cbe73408-73b2-4afd-9f6f-a63ab7522a73"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 1882440, "ColumnCount" -> 7, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"CounterpartCountry", "String"}, {
+         "Year", "Integer64"}, {"Exports", "NumberExpression"}, {
+         "Imports", "NumberExpression"}, {
+         "TradeBalanceCounterpartCountry", "NumberExpression"}, {
+         "TradeBalance", "NumberExpression"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-6e1f199b-529b-47d2-9042-843cc1cd207d", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> 
+   TemplateBox[<|
+     "State" -> "LiveTabularReference", "UUID" -> 
+      "Tabular-6e1f199b-529b-47d2-9042-843cc1cd207d", "CoreBox" -> 
+      TableViewBox[
+        Dynamic[
+         FrontEnd`TabularReference[
+         "Tabular-6e1f199b-529b-47d2-9042-843cc1cd207d"]], Expression, 
+        AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+        DefaultBaseStyle -> "TabularTableview", HeaderSize -> {4, Automatic}, 
+        ImageSize -> {{914.3390000000004, 929.3390000000004}, {273., 273.}}, 
+        TableViewBoxAlignment -> <|
+         "ColumnsIndexed" -> {
+           1 -> Left, 2 -> Left, 3 -> Right, 4 -> Right, 5 -> Right, 6 -> 
+            Right, 7 -> Right}|>, 
+        TableViewBoxFieldType -> <|
+         "ColumnsIndexed" -> {
+           1 -> String, 2 -> String, 3 -> Number, 4 -> Expression, 5 -> 
+            Expression, 6 -> Expression, 7 -> Expression}|>, 
+        TableViewBoxHeaders -> <|
+         "ColumnsIndexed" -> {
+           1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+            TemplateBox[{"\"CounterpartCountry\""}, "StringTabularHeader"], 3 -> 
+            TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 4 -> 
+            TemplateBox[{"\"Exports\""}, "NumberExpressionTabularHeader"], 5 -> 
+            TemplateBox[{"\"Imports\""}, "NumberExpressionTabularHeader"], 6 -> 
+            TemplateBox[{"\"TradeBalanceCounterpartCountry\""}, 
+              "NumberExpressionTabularHeader"], 7 -> 
+            TemplateBox[{"\"TradeBalance\""}, 
+              "NumberExpressionTabularHeader"]}|>, 
+        TableViewBoxItemDisplayRules -> <|
+         "Columns" -> {{{
+             Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+          "ColumnsIndexed" -> {
+           3 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+        TableViewBoxItemSize -> <|
+         "ColumnsIndexed" -> {
+           1 -> 20, 2 -> 18, 3 -> 6, 4 -> 10, 5 -> 10, 6 -> 11, 7 -> 10}|>], 
+      "Snapshot" -> 
+      Tabular[<|"RawSchema" -> <|
+          "ColumnProperties" -> <|
+            "Country" -> <|"ElementType" -> "String"|>, 
+             "CounterpartCountry" -> <|"ElementType" -> "String"|>, 
+             "Year" -> <|"ElementType" -> "Integer64"|>, 
+             "Exports" -> <|"ElementType" -> "NumberExpression"|>, 
+             "Imports" -> <|"ElementType" -> "NumberExpression"|>, 
+             "TradeBalanceCounterpartCountry" -> <|
+              "ElementType" -> "NumberExpression"|>, 
+             "TradeBalance" -> <|"ElementType" -> "NumberExpression"|>|>, 
+           "KeyColumns" -> None, "Backend" -> "WolframKernel"|>, 
+         "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   2, {0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320}, 
+                    "Afghanistan, Islamic Republic ofAfghanistan, Islamic \
+Republic ofAfghanistan, Islamic Republic ofAfghanistan, Islamic Republic \
+ofAfghanistan, Islamic Republic ofAfghanistan, Islamic Republic \
+ofAfghanistan, Islamic Republic ofAfghanistan, Islamic Republic \
+ofAfghanistan, Islamic Republic ofAfghanistan, Islamic Republic of"}, {}, 
+                   None}, "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   2, {0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70}, 
+                    "AlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaA\
+lbaniaAlbania"}, {}, None}, "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 
+                   1988, 1989}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, None}, 
+                 "ElementType" -> "NumberExpression"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, None}, 
+                 "ElementType" -> "NumberExpression"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, None}, 
+                 "ElementType" -> "NumberExpression"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{18.482, 
+                   10.543272727272736`, -93.06160698602838, \
+-117.71575755998344`, -125.5316582210553, -94.43147570381738, \
+-80.11169269635282, -113.1962916501738, -294.87434539693834`, \
+-195.20951691198047`}, {}, None}, "ElementType" -> 
+                 "NumberExpression"|>]}}]|>|>], "RegionSnapshot" -> {
+        Span[1, 10], 
+        Span[1, 7]}, "DimensionsSnapshot" -> {1882440, 7}|>, 
+     "TabularReferenceWrapper"], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 42}, 2 -> {3, 42}, 3 -> {3, 6}, 4 -> Missing[], 5 -> Missing[],
+        6 -> Missing[], 7 -> Missing[]}|>|>,
+  "TabularRef"]], "Output",
+ CellChangeTimes->{{3.960479009877819*^9, 3.9604790773796387`*^9}, 
+   3.960480337089004*^9, 3.960480413542446*^9, 3.960538275843524*^9, {
+   3.960538430399727*^9, 3.9605384372172337`*^9}, {3.960538467959139*^9, 
+   3.960538468020589*^9}, {3.96053853113688*^9, 3.9605385317882967`*^9}, {
+   3.9605399745971613`*^9, 3.960539983641348*^9}, 3.9605400419818087`*^9, {
+   3.9605434562428207`*^9, 3.960543485057122*^9}, 3.960543622119494*^9, 
+   3.960543973751553*^9},
+ CellLabel->"Out[2]=",ExpressionUUID->"ec0e8453-d5dc-473a-8221-38954a45a32d"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Fixing Dataset Issues", "Title",
+ CellChangeTimes->{{3.960460387067308*^9, 3.960460389371913*^9}, {
+  3.960460707805668*^9, 
+  3.96046071028718*^9}},ExpressionUUID->"d4dd71ff-1af9-4eb8-bb1d-\
+f7bb26e5a7d2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"countryTabular", "=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "countryList", ",", "cleanedCountryList", ",", "countryAssociation", ",",
+       "cleanedCountries", ",", "result"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"countryList", "=", 
+      RowBox[{
+       RowBox[{"Normal", "[", 
+        RowBox[{"tradeData", "[", 
+         RowBox[{"[", 
+          RowBox[{"All", ",", "\"\<Country\>\""}], "]"}], "]"}], "]"}], "//", 
+       "DeleteDuplicates"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"cleanedCountryList", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"Which", "[", 
+         RowBox[{
+          RowBox[{"StringMatchQ", "[", 
+           RowBox[{"country", ",", 
+            RowBox[{"RegularExpression", "[", "\"\<.*, The$\>\"", "]"}]}], 
+           "]"}], ",", "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{"country", "->", 
+            RowBox[{"StringDrop", "[", 
+             RowBox[{"country", ",", 
+              RowBox[{"-", "5"}]}], "]"}]}], "|>"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"StringMatchQ", "[", 
+           RowBox[{"country", ",", 
+            RowBox[{
+            "RegularExpression", 
+             "[", "\"\<.*, Rep\[UAcute]blica Bolivariana de$\>\"", "]"}]}], 
+           "]"}], ",", "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{"country", "->", 
+            RowBox[{"StringTake", "[", 
+             RowBox[{"country", ",", "9"}], "]"}]}], "|>"}], ",", 
+          "\[IndentingNewLine]", "True", ",", "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{"country", "->", "country"}], "|>"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"country", ",", "countryList"}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"countryAssociation", "=", 
+      RowBox[{"Quiet", "@", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"<|", 
+          RowBox[{
+           RowBox[{"\"\<Country\>\"", "->", 
+            RowBox[{
+             RowBox[{"Keys", "[", "country", "]"}], "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+           RowBox[{"\"\<EntityInterpreted\>\"", "->", 
+            RowBox[{
+             RowBox[{"Interpreter", "[", "\"\<Country\>\"", "]"}], "[", 
+             RowBox[{
+              RowBox[{"Values", "[", "country", "]"}], "[", 
+              RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ",", 
+           RowBox[{"\"\<CleanedCountry\>\"", "->", 
+            RowBox[{"CommonName", "[", 
+             RowBox[{
+              RowBox[{"Interpreter", "[", "\"\<Country\>\"", "]"}], "[", 
+              RowBox[{
+               RowBox[{"Values", "[", "country", "]"}], "[", 
+               RowBox[{"[", "1", "]"}], "]"}], "]"}], "]"}]}]}], "|>"}], ",", 
+         
+         RowBox[{"{", 
+          RowBox[{"country", ",", "cleanedCountryList"}], "}"}]}], "]"}]}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"cleanedCountries", "=", 
+      RowBox[{"Select", "[", 
+       RowBox[{"countryAssociation", ",", 
+        RowBox[{
+         RowBox[{"Not", "[", 
+          RowBox[{"FailureQ", "[", 
+           RowBox[{"#", "[", "\"\<EntityInterpreted\>\"", "]"}], "]"}], "]"}],
+          "&"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"result", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{"DeleteColumns", "[", 
+        RowBox[{"cleanedCountries", ",", 
+         RowBox[{"{", "\"\<EntityInterpreted\>\"", "}"}]}], "]"}], "]"}]}], ";",
+      "\[IndentingNewLine]", "result"}]}], "\[IndentingNewLine]", 
+   "]"}]}]], "Code",
+ CellChangeTimes->{{3.960476276203169*^9, 3.960476368577725*^9}, {
+   3.960476503575436*^9, 3.960476529146461*^9}, {3.960540273675621*^9, 
+   3.960540278797572*^9}, {3.960540410781968*^9, 3.960540466932987*^9}, {
+   3.960540586838763*^9, 3.960540590768509*^9}, 3.9605406358330317`*^9, {
+   3.960540710954156*^9, 3.960540711256249*^9}, {3.960540751999852*^9, 
+   3.9605407523337193`*^9}, {3.960541153974633*^9, 3.960541169871921*^9}, {
+   3.9605414340306683`*^9, 3.9605414386717453`*^9}, {3.960542346578968*^9, 
+   3.9605423469414797`*^9}, {3.9605436720079*^9, 3.960543673275899*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"f6269dbe-1b8d-4e40-a4e3-6ba944ce684f"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 198, "ColumnCount" -> 2, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"CleanedCountry", "String"}}, Alignment -> 
+        Left], "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-b5bac18d-1391-4f1e-9d7d-68310fb0f889", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "CleanedCountry" -> <|"ElementType" -> "String"|>|>, "KeyColumns" -> 
+         None, "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             TabularColumn[<|"Data" -> {{2, CompressedData["
+1:eJwl0D1IFHAYwOF/3pVWThHYB0oF1xci4mBdNagkQSJEaQ7RgRpJgUkqFd4S
+1xLpkGAnORgFCkFFQ4GCQx1JKkRI2CJWQ0UQHGdBgn3gI73wzO/vfXe2dJy8
+tCaE8Dr8nx3soYwj1NBIgk6SpLjLCGNkmOEDX/hOjiX+ErVgG7vYS5xq6mkg
+wXlWQ7rp4zZ3eMoYb8iuhuaFsIEtlFJOJUep4xRnaKebXtI8Y5oFFimOhHCQ
+Wk5zlla6uMYNbtFPmnuM8ITnjJNhijnm+cQ3cizxj0g0hEJi7KOcSg5TwzHq
+OccFLjPIQybIMMsi0bUhbKSEGPup4jjNtNHBVZJc5z4vmOYtWfLW+SGb2U4F
+caqopZEW2rlCkhQ36WOAUR4xwSumeMdXsvxkmcL8EDZRRBmHqKaBBBfpIsUg
+ozxmnFne85Ef/GZrgfvZTSkHqKOVHtIM85JJZljgMzl+8YfIek3EqCDOCZpI
+kmKAIR6wAjhOZjw=
+                  "], 
+                  "Afghanistan, Islamic Republic ofAlbaniaAlgeriaAmerican \
+SamoaAngolaAntigua and BarbudaArgentinaArmenia, Republic \
+ofAustraliaAustriaAzerbaijan, Republic ofBahamas, TheBahrain, Kingdom \
+ofBangladeshBarbadosBelarus, Republic \
+ofBelgiumBelizeBeninBermudaBhutanBoliviaBosnia and \
+HerzegovinaBotswanaBrazilBrunei DarussalamBulgariaBurkina FasoBurundiCabo \
+VerdeCambodiaCameroonCanadaCentral African RepublicChadChileChina, People's \
+Republic ofColombiaComoros, Union of theCongo, Democratic Republic of \
+theCongo, Republic ofCosta RicaC\[OHat]te d'IvoireCroatia, Republic \
+ofCubaCyprusCzech RepublicDenmarkDjiboutiDominicaDominican \
+RepublicEcuadorEgypt, Arab Republic ofEl SalvadorEquatorial Guinea, Republic \
+ofEritrea, The State ofEstonia, Republic ofEswatini, Kingdom ofEthiopia, The \
+Federal Democratic Republic ofFalkland Islands (Malvinas)Faroe IslandsFiji, \
+Republic ofFinlandFranceFrench PolynesiaGabonGambia, \
+TheGeorgiaGermanyGhanaGibraltarGreeceGreenlandGrenadaGuamGuatemalaGuineaGuinea\
+-BissauGuyanaHaitiHoly SeeHondurasHungaryIcelandIndiaIndonesiaIran, Islamic \
+Republic ofIraqIrelandIsraelItalyJamaicaJapanJordanKazakhstan, Republic \
+ofKenyaKiribatiKorea, Democratic People's Republic ofKorea, Republic \
+ofKosovo, Republic ofKuwaitKyrgyz RepublicLao People's Democratic \
+RepublicLatvia, Republic ofLebanonLesotho, Kingdom ofLiberiaLibyaLithuania, \
+Republic ofLuxembourgMadagascar, Republic \
+ofMalawiMalaysiaMaldivesMaliMaltaMarshall Islands, Republic of theMauritania, \
+Islamic Republic ofMauritiusMexicoMicronesia, Federated States ofMoldova, \
+Republic ofMongoliaMontenegroMoroccoMozambique, Republic \
+ofMyanmarNamibiaNepalNetherlands, TheNew CaledoniaNew \
+ZealandNicaraguaNigerNigeriaNorwayOmanPakistanPalau, Republic ofPanamaPapua \
+New GuineaParaguayPeruPhilippinesPoland, Republic \
+ofPortugalQatarRomaniaRussian FederationRwandaSamoaSan Marino, Republic \
+ofSaudi ArabiaSenegalSerbia, Republic ofSeychellesSierra LeoneSingaporeSlovak \
+RepublicSlovenia, Republic ofSolomon IslandsSomaliaSouth AfricaSouth Sudan, \
+Republic ofSpainSri LankaSt. Kitts and NevisSt. LuciaSt. Vincent and the \
+GrenadinesSudanSurinameSwedenSwitzerlandSyrian Arab RepublicTaiwan Province \
+of ChinaTajikistan, Republic ofTanzania, United Republic \
+ofThailandTimor-Leste, Democratic Republic ofTogoTongaTrinidad and \
+TobagoTunisiaTurkmenistanTuvaluUgandaUkraineUnited Arab EmiratesUnited \
+KingdomUnited StatesUruguayUzbekistan, Republic ofVanuatuVenezuela, Rep\
+\[UAcute]blica Bolivariana deVietnamYemen, Republic ofZambiaZimbabwe"}, {}, 
+                 None}, "ElementType" -> "String"|>], 
+             TabularColumn[<|"Data" -> {{3, CompressedData["
+1:eJwlz19E3QEABeBf3VYjMpm422Q3kmSNNK3YrB6iiIpt9TL7E1mm1n2oRqxF
+LaNZrYdIPXQrs0bbmEvMNpat0dpYL11mk9gi6aHFGu2jw/d8zolcb6tvTQqC
+4ENwkHQyCZPHKS5QRS2NXKWFdrro5QFDjDJBjKc8J84SKyT4yW92+EeqARlk
+cYJiznKOCqqpo51+HjHGJDM8Y553LPKVNTbY4i/pyX4RJkI+pVRSTR2XaeYW
+Ue7QQx8PGWGcKZ7wgjjv+cQyCdbYYJs/7BMKBUEaGRwlzElyKeAMZVRQQwNX
+aKKVKF3cpZ9Bhhljmjle8ZoFFvnMd36xzS5JKUFwmCMcI0IBRZRynioucY0W
+2uigmx4GGOQxMWaZY563fGSJb6zyg3W22CP5kA1kkk0epymhkhoaaeImUe4z
+zEvivGGBL6yQYJ1NdtgnlKqH4+RQSDFllHORG9ymk3sMMMQo48SY5T/c7GX2
+
+                  "], 
+                  "AfghanistanAlbaniaAlgeriaAmerican SamoaAngolaAntigua and \
+BarbudaArgentinaArmeniaAustraliaAustriaAzerbaijanBahamasBahrainBangladeshBarba\
+dosBelarusBelgiumBelizeBeninBermudaBhutanBoliviaBosnia and \
+HerzegovinaBotswanaBrazilBruneiBulgariaBurkina FasoBurundiCape \
+VerdeCambodiaCameroonCanadaCentral African \
+RepublicChadChileChinaColombiaComorosDemocratic Republic of the CongoRepublic \
+of the CongoCosta RicaIvory CoastCroatiaCubaCyprusCzech \
+RepublicDenmarkDjiboutiDominicaDominican RepublicEcuadorEgyptEl \
+SalvadorEquatorial GuineaEritreaEstoniaEswatiniEthiopiaFalkland IslandsFaroe \
+IslandsFijiFinlandFranceFrench \
+PolynesiaGabonGambiaGeorgiaGermanyGhanaGibraltarGreeceGreenlandGrenadaGuamGuat\
+emalaGuineaGuinea-BissauGuyanaHaitiVatican \
+CityHondurasHungaryIcelandIndiaIndonesiaIranIraqIrelandIsraelItalyJamaicaJapan\
+JordanKazakhstanKenyaKiribatiNorth KoreaSouth \
+KoreaKosovoKuwaitKyrgyzstanLaosLatviaLebanonLesothoLiberiaLibyaLithuaniaLuxemb\
+ourgMadagascarMalawiMalaysiaMaldivesMaliMaltaMarshall \
+IslandsMauritaniaMauritiusMexicoMicronesiaMoldovaMongoliaMontenegroMoroccoMoza\
+mbiqueMyanmarNamibiaNepalNetherlandsNew CaledoniaNew \
+ZealandNicaraguaNigerNigeriaNorwayOmanPakistanPalauPanamaPapua New \
+GuineaParaguayPeruPhilippinesPolandPortugalQatarRomaniaRussiaRwandaSamoaSan \
+MarinoSaudi ArabiaSenegalSerbiaSeychellesSierra \
+LeoneSingaporeSlovakiaSloveniaSolomon IslandsSomaliaSouth AfricaSouth \
+SudanSpainSri LankaSaint Kitts and NevisSaint LuciaSaint Vincent and the \
+GrenadinesSudanSurinameSwedenSwitzerlandSyriaTaiwanTajikistanTanzaniaThailandE\
+ast TimorTogoTongaTrinidad and \
+TobagoTunisiaTurkmenistanTuvaluUgandaUkraineUnited Arab EmiratesUnited \
+KingdomUnited \
+StatesUruguayUzbekistanVanuatuVenezuelaVietnamYemenZambiaZimbabwe"}, {}, 
+                 None}, "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|"ColumnsIndexed" -> {1 -> Left, 2 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {1 -> String, 2 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"CleanedCountry\""}, "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{
+          Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}|>, 
+     TableViewBoxItemSize -> <|"ColumnsIndexed" -> {1 -> 23, 2 -> 21}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {1 -> {3, 28}, 2 -> {3, 21}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{
+  3.960476534234391*^9, {3.9605402302947283`*^9, 3.9605402417910423`*^9}, 
+   3.96054030243592*^9, {3.96054057767479*^9, 3.960540592096684*^9}, 
+   3.960540801609293*^9, 3.96054104495829*^9, {3.9605413546459093`*^9, 
+   3.960541368887766*^9}, {3.960541893106224*^9, 3.960541893974462*^9}, 
+   3.9605436771964903`*^9, 3.960543976807021*^9},
+ CellLabel->"Out[3]=",ExpressionUUID->"8c4a422f-a70b-463b-bf5b-d0eec7ed06a8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"counterpartCountryTabular", "=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "counterpartCountryList", ",", "cleanedCounterpartCountryList", ",", 
+      "counterpartCountryAssociation", ",", "cleanedCounterpartCountries", ",",
+       "result"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"counterpartCountryList", "=", 
+      RowBox[{
+       RowBox[{"Normal", "[", 
+        RowBox[{"tradeData", "[", 
+         RowBox[{"[", 
+          RowBox[{"All", ",", "\"\<CounterpartCountry\>\""}], "]"}], "]"}], 
+        "]"}], "//", "DeleteDuplicates"}]}], ";", 
+     RowBox[{"cleanedCounterpartCountryList", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"Which", "[", 
+         RowBox[{
+          RowBox[{"StringMatchQ", "[", 
+           RowBox[{"country", ",", 
+            RowBox[{"RegularExpression", "[", "\"\<.*, The$\>\"", "]"}]}], 
+           "]"}], ",", "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{"country", "->", 
+            RowBox[{"StringDrop", "[", 
+             RowBox[{"country", ",", 
+              RowBox[{"-", "5"}]}], "]"}]}], "|>"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"StringMatchQ", "[", 
+           RowBox[{"country", ",", 
+            RowBox[{
+            "RegularExpression", 
+             "[", "\"\<.*, Rep\[UAcute]blica Bolivariana de$\>\"", "]"}]}], 
+           "]"}], ",", "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{"country", "->", 
+            RowBox[{"StringTake", "[", 
+             RowBox[{"country", ",", "9"}], "]"}]}], "|>"}], ",", 
+          "\[IndentingNewLine]", "True", ",", "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{"country", "->", "country"}], "|>"}]}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"country", ",", "counterpartCountryList"}], "}"}]}], "]"}]}],
+      ";", "\[IndentingNewLine]", 
+     RowBox[{"counterpartCountryAssociation", "=", 
+      RowBox[{"Quiet", "@", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"<|", 
+          RowBox[{
+           RowBox[{"\"\<CounterpartCountry\>\"", "->", 
+            RowBox[{
+             RowBox[{"Keys", "[", "country", "]"}], "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], ",", 
+           RowBox[{"\"\<EntityInterpreted\>\"", "->", 
+            RowBox[{
+             RowBox[{"Interpreter", "[", "\"\<Country\>\"", "]"}], "[", 
+             RowBox[{
+              RowBox[{"Values", "[", "country", "]"}], "[", 
+              RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ",", 
+           RowBox[{"\"\<CleanedCounterpartCountry\>\"", "->", 
+            RowBox[{"CommonName", "[", 
+             RowBox[{
+              RowBox[{"Interpreter", "[", "\"\<Country\>\"", "]"}], "[", 
+              RowBox[{
+               RowBox[{"Values", "[", "country", "]"}], "[", 
+               RowBox[{"[", "1", "]"}], "]"}], "]"}], "]"}]}]}], "|>"}], ",", 
+         
+         RowBox[{"{", 
+          RowBox[{"country", ",", "cleanedCounterpartCountryList"}], "}"}]}], 
+        "]"}]}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"cleanedCounterpartCountries", "=", 
+      RowBox[{"Select", "[", 
+       RowBox[{"counterpartCountryAssociation", ",", 
+        RowBox[{
+         RowBox[{"Not", "[", 
+          RowBox[{"FailureQ", "[", 
+           RowBox[{"#", "[", "\"\<EntityInterpreted\>\"", "]"}], "]"}], "]"}],
+          "&"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"result", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{"DeleteColumns", "[", 
+        RowBox[{"cleanedCounterpartCountries", ",", 
+         RowBox[{"{", "\"\<EntityInterpreted\>\"", "}"}]}], "]"}], "]"}]}], ";",
+      "\[IndentingNewLine]", "result"}]}], "\[IndentingNewLine]", 
+   "]"}]}]], "Code",
+ CellChangeTimes->{{3.9604764201353893`*^9, 3.960476490400774*^9}, {
+  3.960476565678213*^9, 3.960476601790769*^9}, {3.9605402820300627`*^9, 
+  3.960540287135561*^9}, {3.960540598944316*^9, 3.960540775835367*^9}, {
+  3.9605414202436657`*^9, 3.96054152033247*^9}, {3.960543681847024*^9, 
+  3.96054368296071*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"1cf75f83-34a4-4b61-b477-774a4479abf4"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 198, "ColumnCount" -> 2, "ColumnTypes" -> 
+      Grid[{{"CounterpartCountry", "String"}, {
+         "CleanedCounterpartCountry", "String"}}, Alignment -> Left], 
+      "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-7219ef9c-f56a-4077-9b62-62bdf42b95cc", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "CounterpartCountry" -> <|"ElementType" -> "String"|>, 
+           "CleanedCounterpartCountry" -> <|"ElementType" -> "String"|>|>, 
+         "KeyColumns" -> None, "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             TabularColumn[<|"Data" -> {{2, CompressedData["
+1:eJwl0ktIlGEUBuDPppsOREGQUIoiaZBQdFkkkhIhTiCJoItCkSj+jY1EoKhg
+2gUxyMQKUYcWziLbaBFFEJGbMDCxggxCN0UQRIURFibUEx54locX3nPyTzXX
+JDNCCFNhdTawiW3kUcRhjlFPRDOXuEo/t0iR5i73ecpzpvnIZ2KC4uRQxEES
+HKee0zTRyRVS3OEJs8zzlZ8s85esNSFsIZscCihmP6UcIUE1tTTQSgcX6aGP
+Gwxxj4dMMcM831niz/+sWAjb2UcJZTQQcZZueulnkNukecAk07xijvd84AdL
+ZKwNYSs7yGcXJVRQRR1naKebawwwwjgvecMCi2Suc0NKOUolVTQScZ42urjJ
+KBM8YoZFfpO1PoTNZFNIMeXUEZGkhUFGSDPLWxb4RNxj5bKT3eyhmhOco40L
+DJBijEle8IX4RvsUspcDJIhopYvL9HKdCR7zjNe84xu/WCGWqR9yOUQFtZwk
+SQsdDDPKP1ZfZFU=
+                  "], 
+                  "AlbaniaAlgeriaArgentinaAustraliaAustriaAzerbaijan, \
+Republic ofBahamas, TheBahrain, Kingdom ofBangladeshBarbadosBelarus, Republic \
+ofBelgiumBelizeBeninBermudaBoliviaBrazilBulgariaBurkina \
+FasoCameroonCanadaCentral African RepublicChileChina, People's Republic \
+ofColombiaCongo, Republic ofCosta RicaC\[OHat]te d'IvoireCroatia, Republic \
+ofCyprusCzech RepublicDenmarkDjiboutiDominican RepublicEcuadorEgypt, Arab \
+Republic ofEl SalvadorEstonia, Republic ofEswatini, Kingdom ofFaroe \
+IslandsFiji, Republic ofFinlandFranceGabonGambia, \
+TheGeorgiaGermanyGhanaGreeceGreenlandGrenadaGuatemalaGuineaHungaryIcelandIndia\
+IndonesiaIran, Islamic Republic \
+ofIraqIrelandItalyJamaicaJapanJordanKazakhstan, Republic ofKenyaKorea, \
+Republic ofKuwaitKyrgyz RepublicLatvia, Republic ofLebanonLibyaLithuania, \
+Republic ofLuxembourgMadagascar, Republic ofMalaysiaMaltaMauritania, Islamic \
+Republic ofMauritiusMexicoMoldova, Republic \
+ofMongoliaMoroccoMyanmarNamibiaNepalNetherlands, TheNew CaledoniaNew \
+ZealandNigerNorwayOmanPakistanPapua New GuineaPeruPhilippinesPoland, Republic \
+ofPortugalQatarRomaniaRussian FederationSaudi ArabiaSenegalSingaporeSlovak \
+RepublicSlovenia, Republic ofSomaliaSouth AfricaSpainSri LankaSt. Kitts and \
+NevisSt. Vincent and the GrenadinesSwedenSwitzerlandSyrian Arab \
+RepublicTaiwan Province of ChinaTajikistan, Republic ofTanzania, United \
+Republic ofThailandTogoTongaTrinidad and \
+TobagoTunisiaTurkmenistanUgandaUkraineUnited Arab EmiratesUnited \
+KingdomUnited StatesUruguayUzbekistan, Republic ofVenezuela, \
+Rep\[UAcute]blica Bolivariana deVietnamYemen, Republic \
+ofZambiaZimbabweAmerican SamoaAngolaArmenia, Republic ofBosnia and \
+HerzegovinaBrunei DarussalamBurundiCambodiaCongo, Democratic Republic of \
+theCubaDominicaEthiopia, The Federal Democratic Republic ofGuyanaHoly \
+SeeHondurasKorea, Democratic People's Republic ofKosovo, Republic \
+ofLiberiaMalawiMaliMarshall Islands, Republic of theMontenegroMozambique, \
+Republic ofParaguayRwandaSerbia, Republic ofSeychellesSierra LeoneSouth \
+Sudan, Republic ofSurinameTimor-Leste, Democratic Republic ofAfghanistan, \
+Islamic Republic ofAntigua and BarbudaBotswanaCabo VerdeChadComoros, Union of \
+theEquatorial Guinea, Republic ofFrench PolynesiaGibraltarGuamHaitiIsraelLao \
+People's Democratic RepublicNicaraguaNigeriaPalau, Republic ofPanamaSan \
+Marino, Republic ofSt. LuciaSudanVanuatuBhutanEritrea, The State ofFalkland \
+Islands (Malvinas)Guinea-BissauSolomon IslandsTuvaluLesotho, Kingdom \
+ofMaldivesSamoaMicronesia, Federated States ofKiribati"}, {}, None}, 
+               "ElementType" -> "String"|>], 
+             TabularColumn[<|"Data" -> {{3, CompressedData["
+1:eJwl0T1IFHAYBvD/ZVYEWmAoCWklJQ7hNZQRfiCEFZmQQmWDBx4i15AaBgbR
+uagN5nAYVBikLUJGH4vXUMPRBx5EkKDDQUENEcJFVERK0C96eX7z88C7q7uv
+/UIkhPA6/L+NFFPGTqrZzyGaOM4pzhKjh/MMMMRVRklxm7ukeUaGLB/4wg/W
+iBiwhVIqiFJHPUdp4zRxevk3eJDLJBnlOiluMs0sj5nnOS/JssgyOT7ymTzf
++U3BuhA2UcJ2qqghygEaOUY754iR4CJDJBljghtMMc0cT3nBAm9ZJMcKX1kl
+FOiniG2Us5d9HKSRFk7SSRe9XGGKGR7whDQZsrxjiRx5fhJZ798Us5soDRyh
+jTN0ESfBAElGGGeGWR4yzzI5PrHCN/5QWBjCVkrZQRXV1NHMCTroJEaCSwxz
+jRR3eESaDK94w3vy/GKNsEHYTAnlVLKHWg7TRAutdBCnnyQjjDPJLe5xn7+9
+IWHN
+                  "], 
+                  "AlbaniaAlgeriaArgentinaAustraliaAustriaAzerbaijanBahamasBah\
+rainBangladeshBarbadosBelarusBelgiumBelizeBeninBermudaBoliviaBrazilBulgariaBur\
+kina FasoCameroonCanadaCentral African RepublicChileChinaColombiaRepublic of \
+the CongoCosta RicaIvory CoastCroatiaCyprusCzech \
+RepublicDenmarkDjiboutiDominican RepublicEcuadorEgyptEl \
+SalvadorEstoniaEswatiniFaroe \
+IslandsFijiFinlandFranceGabonGambiaGeorgiaGermanyGhanaGreeceGreenlandGrenadaGu\
+atemalaGuineaHungaryIcelandIndiaIndonesiaIranIraqIrelandItalyJamaicaJapanJorda\
+nKazakhstanKenyaSouth \
+KoreaKuwaitKyrgyzstanLatviaLebanonLibyaLithuaniaLuxembourgMadagascarMalaysiaMa\
+ltaMauritaniaMauritiusMexicoMoldovaMongoliaMoroccoMyanmarNamibiaNepalNetherlan\
+dsNew CaledoniaNew ZealandNigerNorwayOmanPakistanPapua New \
+GuineaPeruPhilippinesPolandPortugalQatarRomaniaRussiaSaudi \
+ArabiaSenegalSingaporeSlovakiaSloveniaSomaliaSouth AfricaSpainSri LankaSaint \
+Kitts and NevisSaint Vincent and the \
+GrenadinesSwedenSwitzerlandSyriaTaiwanTajikistanTanzaniaThailandTogoTongaTrini\
+dad and TobagoTunisiaTurkmenistanUgandaUkraineUnited Arab EmiratesUnited \
+KingdomUnited \
+StatesUruguayUzbekistanVenezuelaVietnamYemenZambiaZimbabweAmerican \
+SamoaAngolaArmeniaBosnia and HerzegovinaBruneiBurundiCambodiaDemocratic \
+Republic of the CongoCubaDominicaEthiopiaGuyanaVatican CityHondurasNorth \
+KoreaKosovoLiberiaMalawiMaliMarshall \
+IslandsMontenegroMozambiqueParaguayRwandaSerbiaSeychellesSierra LeoneSouth \
+SudanSurinameEast TimorAfghanistanAntigua and BarbudaBotswanaCape \
+VerdeChadComorosEquatorial GuineaFrench \
+PolynesiaGibraltarGuamHaitiIsraelLaosNicaraguaNigeriaPalauPanamaSan \
+MarinoSaint LuciaSudanVanuatuBhutanEritreaFalkland \
+IslandsGuinea-BissauSolomon \
+IslandsTuvaluLesothoMaldivesSamoaMicronesiaKiribati"}, {}, None}, 
+               "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|"ColumnsIndexed" -> {1 -> Left, 2 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {1 -> String, 2 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"CounterpartCountry\""}, "StringTabularHeader"], 
+         2 -> TemplateBox[{"\"CleanedCounterpartCountry\""}, 
+           "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{
+          Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}|>, 
+     TableViewBoxItemSize -> <|"ColumnsIndexed" -> {1 -> 21, 2 -> 14}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {1 -> {3, 28}, 2 -> {3, 21}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{
+  3.960476603934718*^9, 3.960540813207738*^9, 3.960541048377173*^9, {
+   3.960541515826445*^9, 3.9605415213299637`*^9}, 3.960543713608369*^9, 
+   3.96054397741726*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"dead6768-00fc-4d1e-844f-f74a85551cc9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"cleanNamesData", "=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "ds1", ",", "ds2", ",", "ds3", ",", "step1", ",", "step2", ",", 
+      "result"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"ds1", "=", 
+      RowBox[{"Dataset", "[", "countryTabular", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"ds2", "=", 
+      RowBox[{"Dataset", "[", "counterpartCountryTabular", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"ds3", "=", 
+      RowBox[{"Dataset", "[", "tradeData", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step1", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{"Normal", "[", 
+        RowBox[{
+         RowBox[{"ds3", "//", 
+          RowBox[{
+           RowBox[{"JoinAcross", "[", 
+            RowBox[{"#", ",", "ds1", ",", 
+             RowBox[{"{", "\"\<Country\>\"", "}"}]}], "]"}], "&"}]}], "//", 
+         RowBox[{
+          RowBox[{"JoinAcross", "[", 
+           RowBox[{"#", ",", "ds2", ",", 
+            RowBox[{"{", "\"\<CounterpartCountry\>\"", "}"}]}], "]"}], 
+          "&"}]}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"step2", "=", 
+      RowBox[{"TransformColumns", "[", 
+       RowBox[{"step1", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\"\<Country\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{"#CleanedCountry", "&"}], ")"}]}], ",", 
+          RowBox[{"\"\<CounterpartCountry\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{"#CleanedCounterpartCountry", "&"}], ")"}]}]}], "}"}]}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"result", "=", 
+      RowBox[{"DeleteColumns", "[", 
+       RowBox[{"step2", ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<CleanedCountry\>\"", ",", 
+          " ", "\"\<CleanedCounterpartCountry\>\""}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", "result"}]}], "\[IndentingNewLine]", 
+   "]"}]}]], "Code",
+ CellChangeTimes->{{3.960540865074655*^9, 3.9605408858322*^9}, {
+  3.960542128038423*^9, 3.960542133251666*^9}, {3.960542426958537*^9, 
+  3.960542498998147*^9}, {3.960542550022869*^9, 3.96054256598433*^9}, {
+  3.960542624642276*^9, 3.960542630264982*^9}, {3.960542670456188*^9, 
+  3.9605427085297003`*^9}, {3.960542815716588*^9, 3.960542820048709*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"6ce8ed30-cdd8-4457-b340-c6fe8f058761"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 1641330, "ColumnCount" -> 7, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"CounterpartCountry", "String"}, {
+         "Year", "Integer64"}, {"Exports", "NumberExpression"}, {
+         "Imports", "NumberExpression"}, {
+         "TradeBalanceCounterpartCountry", "NumberExpression"}, {
+         "TradeBalance", "NumberExpression"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-7326fbc8-08bd-4d15-bed0-66d95119b925", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> 
+   TemplateBox[<|
+     "State" -> "LiveTabularReference", "UUID" -> 
+      "Tabular-7326fbc8-08bd-4d15-bed0-66d95119b925", "CoreBox" -> 
+      TableViewBox[
+        Dynamic[
+         FrontEnd`TabularReference[
+         "Tabular-7326fbc8-08bd-4d15-bed0-66d95119b925"]], Expression, 
+        AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+        DefaultBaseStyle -> "TabularTableview", HeaderSize -> {4, Automatic}, 
+        ImageSize -> {{810.3780000000002, 825.3780000000002}, {273., 273.}}, 
+        TableViewBoxAlignment -> <|
+         "ColumnsIndexed" -> {
+           1 -> Left, 2 -> Left, 3 -> Right, 4 -> Right, 5 -> Right, 6 -> 
+            Right, 7 -> Right}|>, 
+        TableViewBoxFieldType -> <|
+         "ColumnsIndexed" -> {
+           1 -> String, 2 -> String, 3 -> Number, 4 -> Expression, 5 -> 
+            Expression, 6 -> Expression, 7 -> Expression}|>, 
+        TableViewBoxHeaders -> <|
+         "ColumnsIndexed" -> {
+           1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+            TemplateBox[{"\"CounterpartCountry\""}, "StringTabularHeader"], 3 -> 
+            TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 4 -> 
+            TemplateBox[{"\"Exports\""}, "NumberExpressionTabularHeader"], 5 -> 
+            TemplateBox[{"\"Imports\""}, "NumberExpressionTabularHeader"], 6 -> 
+            TemplateBox[{"\"TradeBalanceCounterpartCountry\""}, 
+              "NumberExpressionTabularHeader"], 7 -> 
+            TemplateBox[{"\"TradeBalance\""}, 
+              "NumberExpressionTabularHeader"]}|>, 
+        TableViewBoxItemDisplayRules -> <|
+         "Columns" -> {{{
+             Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+          "ColumnsIndexed" -> {
+           3 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+        TableViewBoxItemSize -> <|
+         "ColumnsIndexed" -> {
+           1 -> 16, 2 -> 11, 3 -> 6, 4 -> 10, 5 -> 10, 6 -> 11, 7 -> 10}|>], 
+      "Snapshot" -> 
+      Tabular[<|"RawSchema" -> <|
+          "ColumnProperties" -> <|
+            "Country" -> <|"ElementType" -> "String"|>, 
+             "CounterpartCountry" -> <|"ElementType" -> "String"|>, 
+             "Year" -> <|"ElementType" -> "Integer64"|>, 
+             "Exports" -> <|"ElementType" -> "NumberExpression"|>, 
+             "Imports" -> <|"ElementType" -> "NumberExpression"|>, 
+             "TradeBalanceCounterpartCountry" -> <|
+              "ElementType" -> "NumberExpression"|>, 
+             "TradeBalance" -> <|"ElementType" -> "NumberExpression"|>|>, 
+           "KeyColumns" -> None, "Backend" -> "WolframKernel"|>, 
+         "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   3, {0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110}, 
+                    "AfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAf\
+ghanistanAfghanistanAfghanistanAfghanistanAfghanistan"}, {}, None}, 
+                 "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   3, {0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70}, 
+                    
+                    "AlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaAlbaniaA\
+lbaniaAlbania"}, {}, None}, "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 
+                   1988, 1989}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, None}, 
+                 "ElementType" -> "NumberExpression"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, None}, 
+                 "ElementType" -> "NumberExpression"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {}, None}, 
+                 "ElementType" -> "NumberExpression"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{18.482, 
+                   10.543272727272736`, -93.06160698602838, \
+-117.71575755998344`, -125.5316582210553, -94.43147570381738, \
+-80.11169269635282, -113.1962916501738, -294.87434539693834`, \
+-195.20951691198047`}, {}, None}, "ElementType" -> 
+                 "NumberExpression"|>]}}]|>|>], "RegionSnapshot" -> {
+        Span[1, 10], 
+        Span[1, 7]}, "DimensionsSnapshot" -> {1641330, 7}|>, 
+     "TabularReferenceWrapper"], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 21}, 2 -> {3, 21}, 3 -> {3, 6}, 4 -> Missing[], 5 -> Missing[],
+        6 -> Missing[], 7 -> Missing[]}|>|>,
+  "TabularRef"]], "Output",
+ CellChangeTimes->{
+  3.96054251858469*^9, 3.960542589167348*^9, {3.960542828896475*^9, 
+   3.960542847593041*^9}, 3.960543736892241*^9, 3.960543993348997*^9},
+ CellLabel->"Out[5]=",ExpressionUUID->"ab0b3008-f09d-4764-806e-5efcecffd2c2"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Merging Datasets", "Title",
+ CellChangeTimes->{{3.9603902257651787`*^9, 3.960390229618634*^9}, {
+  3.9604527900516167`*^9, 
+  3.960452790337681*^9}},ExpressionUUID->"5b67a262-a84e-4403-aa9b-\
+c0cf88b424b5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"GDPDomesticDataset", "=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "dsJ", ",", "dsO", ",", "merged", ",", "tradeBalanceDataset", ",", 
+      "result"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"dsJ", "=", 
+      RowBox[{"Dataset", "[", "gdpData", "]"}]}], ";", "\[IndentingNewLine]", 
+     
+     RowBox[{"dsO", "=", 
+      RowBox[{"Dataset", "[", "cleanNamesData", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"merged", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{"Normal", "[", 
+        RowBox[{"JoinAcross", "[", 
+         RowBox[{"dsJ", ",", "dsO", ",", 
+          RowBox[{"{", 
+           RowBox[{"\"\<Country\>\"", ",", "\"\<Year\>\""}], "}"}]}], "]"}], 
+        "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"tradeBalanceDataset", "=", 
+      RowBox[{"TransformColumns", "[", 
+       RowBox[{"merged", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\"\<Exports\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{
+                RowBox[{"10", "^", "6"}], "*", "#Exports"}], "]"}], "]"}], 
+             "&"}], ")"}]}], ",", 
+          RowBox[{"\"\<Imports\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{
+                RowBox[{"10", "^", "6"}], "*", "#Imports"}], "]"}], "]"}], 
+             "&"}], ")"}]}], ",", 
+          RowBox[{"\"\<TradeBalanceCounterpartCountry\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{
+                RowBox[{"10", "^", "6"}], "*", 
+                "#TradeBalanceCounterpartCountry"}], "]"}], "]"}], "&"}], 
+            ")"}]}], ",", 
+          RowBox[{"\"\<TradeBalance\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{
+                RowBox[{"10", "^", "6"}], "*", "#TradeBalance"}], "]"}], 
+              "]"}], "&"}], ")"}]}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"result", "=", 
+      RowBox[{"TransformColumns", "[", 
+       RowBox[{"tradeBalanceDataset", ",", 
+        RowBox[{"\"\<GDPDomestic\>\"", "->", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"#GDP", "-", "#TradeBalance"}], "&"}], ")"}]}]}], "]"}]}], 
+     ";", "\[IndentingNewLine]", "result"}]}], "\[IndentingNewLine]", 
+   "]"}]}]], "Code",
+ CellChangeTimes->{{3.960542848242701*^9, 3.960542931513884*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"4f6ba072-a31c-440b-95c4-543528d5f9be"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 875376, "ColumnCount" -> 9, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {
+         "GDP", "Integer64"}, {"CounterpartCountry", "String"}, {
+         "Exports", "Integer64"}, {"Imports", "Integer64"}, {
+         "TradeBalanceCounterpartCountry", "Integer64"}, {
+         "TradeBalance", "Integer64"}, {"GDPDomestic", "Integer64"}}, 
+        Alignment -> Left], "Backend" -> "Tabular`Backend`WolframKernel", 
+      "UUID" -> "Tabular-211236a8-fc05-47c2-b894-fdf1235c5834", "Form" -> 
+      StandardForm, "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> 
+   TemplateBox[<|
+     "State" -> "LiveTabularReference", "UUID" -> 
+      "Tabular-211236a8-fc05-47c2-b894-fdf1235c5834", "CoreBox" -> 
+      TableViewBox[
+        Dynamic[
+         FrontEnd`TabularReference[
+         "Tabular-211236a8-fc05-47c2-b894-fdf1235c5834"]], Expression, 
+        AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+        DefaultBaseStyle -> "TabularTableview", HeaderSize -> {4, Automatic}, 
+        ImageSize -> {{1095.8060000000005`, 1110.8060000000005`}, {273., 
+         273.}}, TableViewBoxAlignment -> <|
+         "ColumnsIndexed" -> {
+           1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left, 5 -> Right, 6 -> 
+            Right, 7 -> Right, 8 -> Right, 9 -> Right}|>, 
+        TableViewBoxFieldType -> <|
+         "ColumnsIndexed" -> {
+           1 -> String, 2 -> Number, 3 -> Number, 4 -> String, 5 -> Number, 6 -> 
+            Number, 7 -> Number, 8 -> Number, 9 -> Number}|>, 
+        TableViewBoxHeaders -> <|
+         "ColumnsIndexed" -> {
+           1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+            TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+            TemplateBox[{"\"GDP\""}, "Integer64TabularHeader"], 4 -> 
+            TemplateBox[{"\"CounterpartCountry\""}, "StringTabularHeader"], 5 -> 
+            TemplateBox[{"\"Exports\""}, "Integer64TabularHeader"], 6 -> 
+            TemplateBox[{"\"Imports\""}, "Integer64TabularHeader"], 7 -> 
+            TemplateBox[{"\"TradeBalanceCounterpartCountry\""}, 
+              "Integer64TabularHeader"], 8 -> 
+            TemplateBox[{"\"TradeBalance\""}, "Integer64TabularHeader"], 9 -> 
+            TemplateBox[{"\"GDPDomestic\""}, "Integer64TabularHeader"]}|>, 
+        TableViewBoxItemDisplayRules -> <|
+         "Columns" -> {{{
+             Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+          "ColumnsIndexed" -> {
+           2 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            3 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            5 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            6 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            7 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            8 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            9 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+        TableViewBoxItemSize -> <|
+         "ColumnsIndexed" -> {
+           1 -> 13, 2 -> 6, 3 -> 11, 4 -> 13, 5 -> 11, 6 -> 11, 7 -> 11, 8 -> 
+            13, 9 -> 13}|>], "Snapshot" -> 
+      Tabular[<|"RawSchema" -> <|
+          "ColumnProperties" -> <|
+            "Country" -> <|"ElementType" -> "String"|>, 
+             "Year" -> <|"ElementType" -> "Integer64"|>, 
+             "GDP" -> <|"ElementType" -> "Integer64"|>, 
+             "CounterpartCountry" -> <|"ElementType" -> "String"|>, 
+             "Exports" -> <|"ElementType" -> "Integer64"|>, 
+             "Imports" -> <|"ElementType" -> "Integer64"|>, 
+             "TradeBalanceCounterpartCountry" -> <|
+              "ElementType" -> "Integer64"|>, 
+             "TradeBalance" -> <|"ElementType" -> "Integer64"|>, 
+             "GDPDomestic" -> <|"ElementType" -> "Integer64"|>|>, 
+           "KeyColumns" -> None, "Backend" -> "WolframKernel"|>, 
+         "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   3, {0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110}, 
+                    "AfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAf\
+ghanistanAfghanistanAfghanistanAfghanistanAfghanistan"}, {}, None}, 
+                 "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 
+                   1999, 1999}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{3521418060, 3521418060, 3521418060, 3521418060, 
+                   3521418060, 3521418060, 3521418060, 3521418060, 3521418060,
+                    3521418060}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   3, {0, 7, 14, 23, 32, 39, 49, 56, 63, 73, 81}, 
+                    "AlbaniaAlgeriaArgentinaAustraliaAustriaAzerbaijanBahamasB\
+ahrainBangladeshBarbados"}, {}, None}, "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 372423, 181, 34042, 42364, 0, 0, 42905, 262418,
+                    1647}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 321754, 734700, 178300, 0, 121447, 
+                   603928, 400}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, -287712, -692336, 0, 0, -78542, -341510, 
+                   1247}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{-280786538, -280786538, -280786538, -280786538, \
+-280786538, -280786538, -280786538, -280786538, -280786538, -280786538}, {}, 
+                   None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{3802204598, 3802204598, 3802204598, 3802204598, 
+                   3802204598, 3802204598, 3802204598, 3802204598, 3802204598,
+                    3802204598}, {}, None}, "ElementType" -> 
+                 "Integer64"|>]}}]|>|>], "RegionSnapshot" -> {
+        Span[1, 10], 
+        Span[1, 9]}, "DimensionsSnapshot" -> {875376, 9}|>, 
+     "TabularReferenceWrapper"], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 21}, 2 -> {3, 6}, 3 -> {3, 11}, 4 -> {3, 21}, 5 -> {3, 11}, 
+       6 -> {3, 11}, 7 -> {3, 11}, 8 -> {3, 13}, 9 -> {3, 13}}|>|>,
+  "TabularRef"]], "Output",
+ CellChangeTimes->{{3.960542904340746*^9, 3.9605429405772743`*^9}, 
+   3.9605437501671543`*^9, 3.960544001172103*^9},
+ CellLabel->"Out[6]=",ExpressionUUID->"a4408b85-267f-4ccd-ab93-951532b7973a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["GDP Deflator Dataset", "Title",
+ CellChangeTimes->{{3.960452755095735*^9, 
+  3.9604527946974297`*^9}},ExpressionUUID->"0871f5b5-9d56-40be-8d8b-\
+95a4d305a49e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"realData", "=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "step1", ",", "getCountries", ",", "step2", ",", "countries", ",", 
+      "information", ",", "years", ",", "step3", ",", "step4", ",", 
+      "GDPDeflatorData", ",", "dsJ2", ",", "dsO2", ",", "mergedData", ",", 
+      "result"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"step1", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"<|", 
+         RowBox[{
+          RowBox[{"country", "->", 
+           RowBox[{"country", "[", 
+            RowBox[{"EntityProperty", "[", 
+             RowBox[{"\"\<Country\>\"", ",", "\"\<GDPDeflator\>\"", ",", 
+              RowBox[{"{", 
+               RowBox[{"\"\<Date\>\"", "->", "All"}], "}"}]}], "]"}], "]"}]}],
+           "//", "Normal"}], "|>"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"country", ",", 
+          RowBox[{"EntityList", "[", 
+           RowBox[{"EntityClass", "[", 
+            RowBox[{"\"\<Country\>\"", ",", "\"\<Countries\>\""}], "]"}], 
+           "]"}]}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"getCountries", "[", "a_", "]"}], ":=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Association", "[", 
+         RowBox[{
+          RowBox[{"Keys", "[", 
+           RowBox[{"step1", "[", 
+            RowBox[{"[", "a", "]"}], "]"}], "]"}], "->", "#"}], "]"}], "&"}], 
+       "/@", 
+       RowBox[{"Partition", "[", 
+        RowBox[{
+         RowBox[{"Flatten", "[", 
+          RowBox[{"Values", "[", 
+           RowBox[{"step1", "[", 
+            RowBox[{"[", "1", "]"}], "]"}], "]"}], "]"}], ",", "2"}], 
+        "]"}]}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"step2", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"getCountries", "[", "a", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"a", ",", 
+          RowBox[{"Length", "[", "step1", "]"}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"countries", "=", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Keys", "[", "step2", "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"information", "=", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{
+        RowBox[{"Values", "[", "step2", "]"}], ",", "2"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"years", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"DateObject", "[", 
+         RowBox[{"#", ",", "\"\<Year\>\""}], "]"}], "&"}], "/@", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"year", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"year", ",", "information"}], "}"}]}], "]"}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step3", "=", 
+      RowBox[{"Round", "/@", 
+       RowBox[{"QuantityMagnitude", "/@", 
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"gdp", "[", 
+           RowBox[{"[", "2", "]"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"gdp", ",", "information"}], "}"}]}], "]"}]}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"step4", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"<|", 
+         RowBox[{
+          RowBox[{"\"\<Country\>\"", "->", 
+           RowBox[{"CommonName", "[", 
+            RowBox[{"countries", "[", 
+             RowBox[{"[", "i", "]"}], "]"}], "]"}]}], ",", 
+          RowBox[{"\"\<Year\>\"", "->", 
+           RowBox[{"ToExpression", "[", 
+            RowBox[{"DateString", "[", 
+             RowBox[{"years", "[", 
+              RowBox[{"[", "i", "]"}], "]"}], "]"}], "]"}]}], ",", 
+          RowBox[{"\"\<GDPDeflator\>\"", "->", 
+           RowBox[{"step3", "[", 
+            RowBox[{"[", "i", "]"}], "]"}]}]}], "|>"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", 
+          RowBox[{"Length", "[", "countries", "]"}]}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"GDPDeflatorData", "=", 
+      RowBox[{"ToTabular", "[", "step4", "]"}]}], ";", "\[IndentingNewLine]", 
+     
+     RowBox[{"dsJ2", "=", 
+      RowBox[{"Dataset", "[", "GDPDeflatorData", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"dsO2", "=", 
+      RowBox[{"Dataset", "[", "GDPDomesticDataset", "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"mergedData", "=", 
+      RowBox[{"ToTabular", "[", 
+       RowBox[{"Normal", "[", 
+        RowBox[{"JoinAcross", "[", 
+         RowBox[{"dsJ2", ",", "dsO2", ",", 
+          RowBox[{"{", 
+           RowBox[{"\"\<Country\>\"", ",", "\"\<Year\>\""}], "}"}]}], "]"}], 
+        "]"}], "]"}]}], ";", "\n", 
+     RowBox[{"result", "=", 
+      RowBox[{"TransformColumns", "[", 
+       RowBox[{"mergedData", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\"\<GDP\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{"#GDP", "*", 
+                RowBox[{"100", "/", "#GDPDeflator"}]}], "]"}], "]"}], "&"}], 
+            ")"}]}], ",", 
+          RowBox[{"\"\<Exports\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{"#Exports", "*", 
+                RowBox[{"100", "/", "#GDPDeflator"}]}], "]"}], "]"}], "&"}], 
+            ")"}]}], ",", "\n", "\t\t\t\t\t\t\t", 
+          RowBox[{"\"\<Imports\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{"#Imports", "*", 
+                RowBox[{"100", "/", "#GDPDeflator"}]}], "]"}], "]"}], "&"}], 
+            ")"}]}], ",", 
+          RowBox[{"\"\<TradeBalanceCounterpartCountry\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{"#TradeBalanceCounterpartCountry", "*", 
+                RowBox[{"100", "/", "#GDPDeflator"}]}], "]"}], "]"}], "&"}], 
+            ")"}]}], ",", "\n", "\t\t\t\t\t\t\t", 
+          RowBox[{"\"\<TradeBalance\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{"#TradeBalance", "*", 
+                RowBox[{"100", "/", "#GDPDeflator"}]}], "]"}], "]"}], "&"}], 
+            ")"}]}], ",", 
+          RowBox[{"\"\<GDPDomestic\>\"", "->", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Round", "[", 
+              RowBox[{"N", "[", 
+               RowBox[{"#GDPDomestic", "*", 
+                RowBox[{"100", "/", "#GDPDeflator"}]}], "]"}], "]"}], "&"}], 
+            ")"}]}]}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+     "result"}]}], "\[IndentingNewLine]", "]"}]}]], "Code",
+ CellChangeTimes->{{3.960542959147006*^9, 3.960543012028225*^9}, {
+   3.96054304933232*^9, 3.9605432802702217`*^9}, {3.960545545053814*^9, 
+   3.960545604604701*^9}, 3.960545642963241*^9, {3.960545675758471*^9, 
+   3.960545708023596*^9}, 3.960545782755454*^9},
+ CellLabel->"In[21]:=",ExpressionUUID->"772971eb-1d92-4582-8930-f3ac6efdd304"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 875376, "ColumnCount" -> 10, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {
+         "GDPDeflator", "Integer64"}, {"GDP", "Integer64"}, {
+         "CounterpartCountry", "String"}, {"Exports", "Integer64"}, {
+         "Imports", "Integer64"}, {
+         "TradeBalanceCounterpartCountry", "Integer64"}, {
+         "TradeBalance", "Integer64"}, {"GDPDomestic", "Integer64"}}, 
+        Alignment -> Left], "Backend" -> "Tabular`Backend`WolframKernel", 
+      "UUID" -> "Tabular-5ba702ee-ee00-46e5-817c-45c79975a38e", "Form" -> 
+      StandardForm, "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> 
+   TemplateBox[<|
+     "State" -> "LiveTabularReference", "UUID" -> 
+      "Tabular-5ba702ee-ee00-46e5-817c-45c79975a38e", "CoreBox" -> 
+      TableViewBox[
+        Dynamic[
+         FrontEnd`TabularReference[
+         "Tabular-5ba702ee-ee00-46e5-817c-45c79975a38e"]], Expression, 
+        AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+        DefaultBaseStyle -> "TabularTableview", HeaderSize -> {4, Automatic}, 
+        ImageSize -> {{1181.8140000000003`, 1196.8140000000003`}, {273., 
+         273.}}, ScrollPosition -> {0., 0.}, 
+        TableViewBoxAlignment -> <|
+         "ColumnsIndexed" -> {
+           1 -> Left, 2 -> Right, 3 -> Right, 4 -> Right, 5 -> Left, 6 -> 
+            Right, 7 -> Right, 8 -> Right, 9 -> Right, 10 -> Right}|>, 
+        TableViewBoxFieldType -> <|
+         "ColumnsIndexed" -> {
+           1 -> String, 2 -> Number, 3 -> Number, 4 -> Number, 5 -> String, 6 -> 
+            Number, 7 -> Number, 8 -> Number, 9 -> Number, 10 -> Number}|>, 
+        TableViewBoxHeaders -> <|
+         "ColumnsIndexed" -> {
+           1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+            TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+            TemplateBox[{"\"GDPDeflator\""}, "Integer64TabularHeader"], 4 -> 
+            TemplateBox[{"\"GDP\""}, "Integer64TabularHeader"], 5 -> 
+            TemplateBox[{"\"CounterpartCountry\""}, "StringTabularHeader"], 6 -> 
+            TemplateBox[{"\"Exports\""}, "Integer64TabularHeader"], 7 -> 
+            TemplateBox[{"\"Imports\""}, "Integer64TabularHeader"], 8 -> 
+            TemplateBox[{"\"TradeBalanceCounterpartCountry\""}, 
+              "Integer64TabularHeader"], 9 -> 
+            TemplateBox[{"\"TradeBalance\""}, "Integer64TabularHeader"], 10 -> 
+            TemplateBox[{"\"GDPDomestic\""}, "Integer64TabularHeader"]}|>, 
+        TableViewBoxItemDisplayRules -> <|
+         "Columns" -> {{{
+             Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+          "ColumnsIndexed" -> {
+           2 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            3 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            4 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            6 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            7 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            8 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            9 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            10 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+        TableViewBoxItemSize -> <|
+         "ColumnsIndexed" -> {
+           1 -> 13, 2 -> 6, 3 -> 8, 4 -> 11, 5 -> 13, 6 -> 11, 7 -> 11, 8 -> 
+            11, 9 -> 13, 10 -> 13}|>], "Snapshot" -> 
+      Tabular[<|"RawSchema" -> <|
+          "ColumnProperties" -> <|
+            "Country" -> <|"ElementType" -> "String"|>, 
+             "Year" -> <|"ElementType" -> "Integer64"|>, 
+             "GDPDeflator" -> <|"ElementType" -> "Integer64"|>, 
+             "GDP" -> <|"ElementType" -> "Integer64"|>, 
+             "CounterpartCountry" -> <|"ElementType" -> "String"|>, 
+             "Exports" -> <|"ElementType" -> "Integer64"|>, 
+             "Imports" -> <|"ElementType" -> "Integer64"|>, 
+             "TradeBalanceCounterpartCountry" -> <|
+              "ElementType" -> "Integer64"|>, 
+             "TradeBalance" -> <|"ElementType" -> "Integer64"|>, 
+             "GDPDomestic" -> <|"ElementType" -> "Integer64"|>|>, 
+           "KeyColumns" -> None, "Backend" -> "WolframKernel"|>, 
+         "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   3, {0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110}, 
+                    "AfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAf\
+ghanistanAfghanistanAfghanistanAfghanistanAfghanistan"}, {}, None}, 
+                 "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 
+                   1999, 1999}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{40, 40, 40, 40, 40, 40, 40, 40, 40, 40}, {}, 
+                   None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{8803545150, 8803545150, 8803545150, 8803545150, 
+                   8803545150, 8803545150, 8803545150, 8803545150, 8803545150,
+                    8803545150}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{
+                   3, {0, 7, 14, 23, 32, 39, 49, 56, 63, 73, 81}, 
+                    "AlbaniaAlgeriaArgentinaAustraliaAustriaAzerbaijanBahamasB\
+ahrainBangladeshBarbados"}, {}, None}, "ElementType" -> "String"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 931058, 452, 85105, 105910, 0, 0, 107262, 
+                   656045, 4118}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, 804385, 1836750, 445750, 0, 303618, 
+                   1509820, 1000}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{0, 0, 0, -719280, -1730840, 0, 
+                   0, -196355, -853775, 3118}, {}, None}, "ElementType" -> 
+                 "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{-701966345, -701966345, -701966345, -701966345, \
+-701966345, -701966345, -701966345, -701966345, -701966345, -701966345}, {}, 
+                   None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{9505511495, 9505511495, 9505511495, 9505511495, 
+                   9505511495, 9505511495, 9505511495, 9505511495, 9505511495,
+                    9505511495}, {}, None}, "ElementType" -> 
+                 "Integer64"|>]}}]|>|>], "RegionSnapshot" -> {
+        Span[1, 10], 
+        Span[1, 10]}, "DimensionsSnapshot" -> {875376, 10}|>, 
+     "TabularReferenceWrapper"], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 21}, 2 -> {3, 6}, 3 -> {3, 8}, 4 -> {3, 11}, 5 -> {3, 21}, 
+       6 -> {3, 11}, 7 -> {3, 11}, 8 -> {3, 11}, 9 -> {3, 13}, 
+       10 -> {3, 13}}|>|>,
+  "TabularRef"]], "Output",
+ CellChangeTimes->{
+  3.960543302857876*^9, 3.960543802046352*^9, 3.9605440152598343`*^9, 
+   3.960545736249381*^9, {3.960545809286961*^9, 3.960545811612389*^9}},
+ CellLabel->"Out[21]=",ExpressionUUID->"c3dae1f4-a14c-42ea-9732-eacad26d97ff"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{0, Automatic}, {Automatic, 211}},
+Magnification:>1.25 Inherited,
+FrontEndVersion->"14.2 for Mac OS X ARM (64-bit) (March 16, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"2afb9474-28ca-462b-99ea-170143123cb4"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 203, 4, 120, "Title",ExpressionUUID->"1124b786-7daa-452d-bb0d-7ff2ad924e1a"],
+Cell[CellGroupData[{
+Cell[804, 30, 4693, 116, 393, "Code",ExpressionUUID->"639fdfe7-b393-4045-a5d2-d03444402c03"],
+Cell[5500, 148, 79343, 1123, 362, "Output",ExpressionUUID->"62f38bef-344a-4b9d-99da-690b74aaa247"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[84892, 1277, 156, 3, 120, "Title",ExpressionUUID->"3e118815-e52a-465a-aabd-2fb352e64d4e"],
+Cell[CellGroupData[{
+Cell[85073, 1284, 9370, 214, 676, "Code",ExpressionUUID->"cbe73408-73b2-4afd-9f6f-a63ab7522a73"],
+Cell[94446, 1500, 7152, 135, 362, "Output",ExpressionUUID->"ec0e8453-d5dc-473a-8221-38954a45a32d"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[101647, 1641, 212, 4, 120, "Title",ExpressionUUID->"d4dd71ff-1af9-4eb8-bb1d-f7bb26e5a7d2"],
+Cell[CellGroupData[{
+Cell[101884, 1649, 4280, 97, 346, "Code",ExpressionUUID->"f6269dbe-1b8d-4e40-a4e3-6ba944ce684f"],
+Cell[106167, 1748, 7725, 128, 362, "Output",ExpressionUUID->"8c4a422f-a70b-463b-bf5b-d0eec7ed06a8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[113929, 1881, 4172, 95, 323, "Code",ExpressionUUID->"1cf75f83-34a4-4b61-b477-774a4479abf4"],
+Cell[118104, 1978, 7641, 129, 362, "Output",ExpressionUUID->"dead6768-00fc-4d1e-844f-f74a85551cc9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[125782, 2112, 2399, 57, 252, "Code",ExpressionUUID->"6ce8ed30-cdd8-4457-b340-c6fe8f058761"],
+Cell[128184, 2171, 6646, 129, 362, "Output",ExpressionUUID->"ab0b3008-f09d-4764-806e-5efcecffd2c2"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[134879, 2306, 212, 4, 120, "Title",ExpressionUUID->"5b67a262-a84e-4403-aa9b-c0cf88b424b5"],
+Cell[CellGroupData[{
+Cell[135116, 2314, 2782, 72, 228, "Code",ExpressionUUID->"4f6ba072-a31c-440b-95c4-543528d5f9be"],
+Cell[137901, 2388, 13389, 240, 362, "Output",ExpressionUUID->"a4408b85-267f-4ccd-ab93-951532b7973a"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[151339, 2634, 165, 3, 120, "Title",ExpressionUUID->"0871f5b5-9d56-40be-8d8b-95a4d305a49e"],
+Cell[CellGroupData[{
+Cell[151529, 2641, 7126, 181, 464, "Code",ExpressionUUID->"772971eb-1d92-4582-8930-f3ac6efdd304"],
+Cell[158658, 2824, 14932, 269, 362, "Output",ExpressionUUID->"c3dae1f4-a14c-42ea-9732-eacad26d97ff"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
