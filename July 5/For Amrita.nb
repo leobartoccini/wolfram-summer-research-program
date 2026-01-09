@@ -1,0 +1,1217 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     56564,       1209]
+NotebookOptionsPosition[     53024,       1141]
+NotebookOutlinePosition[     53449,       1158]
+CellTagsIndexPosition[     53406,       1155]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["1. Concatenating Tabular objects", "Section",
+ CellChangeTimes->{{3.9603814618142977`*^9, 
+  3.960381469127356*^9}},ExpressionUUID->"494a2ff5-b74d-40e7-ba47-\
+eb5e23babcaa"],
+
+Cell[CellGroupData[{
+
+Cell["Suppose you have Tabular objects called \[OpenCurlyQuote][country]Data\
+\[CloseCurlyQuote]", "Subsubsection",
+ CellChangeTimes->{{3.9603813427437696`*^9, 
+  3.9603813784916077`*^9}},ExpressionUUID->"3c199640-9fdb-4596-9fc4-\
+e07bacd5d541"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"countries", "=", 
+   RowBox[{"{", 
+    RowBox[{"\"\<Peru\>\"", ",", "\"\<Germany\>\"", ",", "\"\<Angola\>\""}], 
+    "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"types", "=", 
+   RowBox[{"{", 
+    RowBox[{"\"\<Nominal\>\"", ",", "\"\<Real\>\""}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"data", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"<|", 
+      RowBox[{
+       RowBox[{"\"\<Country\>\"", "->", "country"}], ",", 
+       RowBox[{"\"\<Year\>\"", "->", 
+        RowBox[{"1999", "+", "i"}]}], ",", 
+       RowBox[{"\"\<GDP\>\"", "->", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"type", "===", "\"\<Nominal\>\""}], ",", 
+          RowBox[{"Which", "[", 
+           RowBox[{
+            RowBox[{"country", "===", "\"\<Peru\>\""}], ",", 
+            RowBox[{"20", "+", 
+             RowBox[{"1.5", "*", "i"}]}], ",", 
+            RowBox[{"country", "===", "\"\<Germany\>\""}], ",", 
+            RowBox[{"40", "+", 
+             RowBox[{"2.25", "*", "i"}]}], ",", "True", ",", 
+            RowBox[{"10", "+", 
+             RowBox[{"0.75", "*", "i"}]}]}], "]"}], ",", 
+          RowBox[{"Which", "[", 
+           RowBox[{
+            RowBox[{"country", "===", "\"\<Peru\>\""}], ",", 
+            RowBox[{"17", "+", 
+             RowBox[{"1.5", "*", "i"}]}], ",", 
+            RowBox[{"country", "===", "\"\<Germany\>\""}], ",", 
+            RowBox[{"37.5", "+", 
+             RowBox[{"2.25", "*", "i"}]}], ",", "True", ",", 
+            RowBox[{"7.5", "+", 
+             RowBox[{"0.75", "*", "i"}]}]}], "]"}]}], "]"}]}], ",", 
+       RowBox[{"\"\<Type\>\"", "->", "type"}]}], "|>"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"country", ",", "countries"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "25"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"type", ",", "types"}], "}"}]}], "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.960381794406283*^9, 3.960381833936561*^9}, {
+  3.960382216034854*^9, 
+  3.960382237913301*^9}},ExpressionUUID->"106a257b-fdf3-49be-a82e-\
+2a1e10118983"],
+
+Cell[TextData[{
+ "e.g. the first item of the first list within the list called ",
+ StyleBox["data", "Input",
+  FontSize->14]
+}], "Text",
+ CellChangeTimes->{{3.960382257371292*^9, 
+  3.9603822964619293`*^9}},ExpressionUUID->"611598e2-b8f6-4f0b-a8af-\
+b069114e0955"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"data11", "=", 
+  RowBox[{"ToTabular", "[", 
+   RowBox[{"data", "[", 
+    RowBox[{"[", 
+     RowBox[{"1", ",", "1"}], "]"}], "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.960382273088472*^9, 3.9603822834527597`*^9}, {
+  3.960382384776258*^9, 3.960382386538446*^9}},
+ CellLabel->
+  "In[134]:=",ExpressionUUID->"c08d2311-45a5-42e2-a3a6-64cb7832eb92"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 2, "ColumnCount" -> 4, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {"GDP", "Real64"}, {
+         "Type", "String"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-b83bf4f0-6686-44ff-880b-a38e9063d952", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Real64"|>, 
+           "Type" -> <|"ElementType" -> "String"|>|>, "KeyColumns" -> None, 
+         "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 4, 8}, "PeruPeru"}, {}, None}, "ElementType" -> 
+               "String"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{2000, 2000}, {}, None}, "ElementType" -> 
+               "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{21.5, 18.5}, {}, None}, "ElementType" -> 
+               "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 7, 11}, "NominalReal"}, {}, None}, 
+               "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {
+        1 -> String, 2 -> Number, 3 -> Number, 4 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Real64TabularHeader"], 4 -> 
+         TemplateBox[{"\"Type\""}, "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 5, 2 -> 6, 3 -> 5, 4 -> 5}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 5}, 2 -> {3, 6}, 3 -> {3, 5}, 4 -> {3, 5}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{{3.9603822747678556`*^9, 3.9603822837665377`*^9}, 
+   3.9603823913227043`*^9},
+ CellLabel->
+  "Out[134]=",ExpressionUUID->"6223e34d-ec28-4054-b0a6-2aec95a71182"]
+}, Open  ]],
+
+Cell[TextData[{
+ "e.g. the second item of the first list within the list called ",
+ StyleBox["data", "Input",
+  FontSize->14]
+}], "Text",
+ CellChangeTimes->{{3.960382257371292*^9, 
+  3.960382322626412*^9}},ExpressionUUID->"431419b8-ea0c-4aac-8257-\
+790a603814f0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"data12", "=", 
+  RowBox[{"ToTabular", "[", 
+   RowBox[{"data", "[", 
+    RowBox[{"[", 
+     RowBox[{"1", ",", "2"}], "]"}], "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.960382273088472*^9, 3.960382314156996*^9}, {
+  3.960382388089916*^9, 3.960382389880124*^9}},
+ CellLabel->
+  "In[135]:=",ExpressionUUID->"4eb59582-e640-4bdc-bb06-40c069b26169"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 2, "ColumnCount" -> 4, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {"GDP", "Real64"}, {
+         "Type", "String"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-0acd5286-7d60-4b03-a4a7-665c7580d554", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Real64"|>, 
+           "Type" -> <|"ElementType" -> "String"|>|>, "KeyColumns" -> None, 
+         "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 4, 8}, "PeruPeru"}, {}, None}, "ElementType" -> 
+               "String"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{2001, 2001}, {}, None}, "ElementType" -> 
+               "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{23., 20.}, {}, None}, "ElementType" -> "Real64"|>], 
+             
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 7, 11}, "NominalReal"}, {}, None}, 
+               "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {
+        1 -> String, 2 -> Number, 3 -> Number, 4 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Real64TabularHeader"], 4 -> 
+         TemplateBox[{"\"Type\""}, "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 5, 2 -> 6, 3 -> 5, 4 -> 5}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 5}, 2 -> {3, 6}, 3 -> {3, 5}, 4 -> {3, 5}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{{3.960382312111923*^9, 3.9603823144165792`*^9}, 
+   3.9603823926232433`*^9},
+ CellLabel->
+  "Out[135]=",ExpressionUUID->"34834d26-2bab-46a9-9a7e-81a80cdf96ed"]
+}, Open  ]],
+
+Cell[TextData[{
+ "e.g. the third item of the first list within the list called ",
+ StyleBox["data", "Input",
+  FontSize->14]
+}], "Text",
+ CellChangeTimes->{{3.960382257371292*^9, 
+  3.960382330771668*^9}},ExpressionUUID->"6a0c8c81-bbe8-41da-8539-\
+1098410de117"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"data13", "=", 
+  RowBox[{"ToTabular", "[", 
+   RowBox[{"data", "[", 
+    RowBox[{"[", 
+     RowBox[{"1", ",", "3"}], "]"}], "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.960382273088472*^9, 3.9603823398540697`*^9}, {
+  3.96038239477424*^9, 3.960382396224867*^9}},
+ CellLabel->
+  "In[136]:=",ExpressionUUID->"3a571166-494f-4ea8-9c3e-a7e9e1bb5ded"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 2, "ColumnCount" -> 4, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {"GDP", "Real64"}, {
+         "Type", "String"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-ac92eddc-6559-42a5-96fa-1de90c279745", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Real64"|>, 
+           "Type" -> <|"ElementType" -> "String"|>|>, "KeyColumns" -> None, 
+         "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 4, 8}, "PeruPeru"}, {}, None}, "ElementType" -> 
+               "String"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{2002, 2002}, {}, None}, "ElementType" -> 
+               "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{24.5, 21.5}, {}, None}, "ElementType" -> 
+               "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{3, {0, 7, 11}, "NominalReal"}, {}, None}, 
+               "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {
+        1 -> String, 2 -> Number, 3 -> Number, 4 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Real64TabularHeader"], 4 -> 
+         TemplateBox[{"\"Type\""}, "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 5, 2 -> 6, 3 -> 5, 4 -> 5}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 5}, 2 -> {3, 6}, 3 -> {3, 5}, 4 -> {3, 5}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{3.960382340250643*^9, 3.960382396626499*^9},
+ CellLabel->
+  "Out[136]=",ExpressionUUID->"2243f49c-9061-4d92-a763-7bbf2b59035e"]
+}, Open  ]],
+
+Cell["We want to (vertically) join all of these.", "Text",
+ CellChangeTimes->{{3.960382345982294*^9, 
+  3.960382355560463*^9}},ExpressionUUID->"0aa9ed95-dddc-435d-9f92-\
+9e454d62046a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Use Join to concatenate these Tabular objects", "Subsubsection",
+ CellChangeTimes->{{3.9603814030490723`*^9, 
+  3.9603814250655518`*^9}},ExpressionUUID->"e3e2fdfb-3d79-4adc-99ae-\
+9317f8cff478"],
+
+Cell["\<\
+This is possible because they have the same column keys (\
+\[OpenCurlyDoubleQuote]Country\[CloseCurlyDoubleQuote],\
+\[CloseCurlyDoubleQuote]Year\[CloseCurlyDoubleQuote] and \
+\[CloseCurlyDoubleQuote]GDP\[CloseCurlyDoubleQuote])\
+\>", "Text",
+ CellChangeTimes->{{3.9603814282676983`*^9, 
+  3.960381453611927*^9}},ExpressionUUID->"2b7254a8-bddc-43f1-8ae4-\
+e3327b537536"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Join", "[", 
+  RowBox[{"data11", ",", "data12", ",", "data13"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9603823786541357`*^9, 3.9603824068697433`*^9}},
+ CellLabel->
+  "In[137]:=",ExpressionUUID->"a2f1a784-b1d7-4dc9-ad87-c06d6b75065d"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 6, "ColumnCount" -> 4, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {"GDP", "Real64"}, {
+         "Type", "String"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-b3fb6933-7209-4fe9-9df7-27c5701a41a4", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Real64"|>, 
+           "Type" -> <|"ElementType" -> "String"|>|>, "KeyColumns" -> None, 
+         "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             
+             TabularColumn[<|
+              "Data" -> {{
+                 3, {0, 4, 8, 12, 16, 20, 24}, 
+                  "PeruPeruPeruPeruPeruPeru"}, {}, None}, "ElementType" -> 
+               "String"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{2000, 2000, 2001, 2001, 2002, 2002}, {}, None}, 
+               "ElementType" -> "Integer64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{21.5, 18.5, 23., 20., 24.5, 21.5}, {}, None}, 
+               "ElementType" -> "Real64"|>], 
+             
+             TabularColumn[<|
+              "Data" -> {{
+                 3, {0, 7, 11, 18, 22, 29, 33}, 
+                  "NominalRealNominalRealNominalReal"}, {}, None}, 
+               "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {
+        1 -> String, 2 -> Number, 3 -> Number, 4 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Real64TabularHeader"], 4 -> 
+         TemplateBox[{"\"Type\""}, "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 5, 2 -> 6, 3 -> 5, 4 -> 5}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 5}, 2 -> {3, 6}, 3 -> {3, 5}, 4 -> {3, 5}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{3.960382411783497*^9},
+ CellLabel->
+  "Out[137]=",ExpressionUUID->"dd2c623d-84d7-404c-8b7d-14721b86f940"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Now, applied to all of the ",
+ StyleBox["data", "Input",
+  FontSize->14]
+}], "Text",
+ CellChangeTimes->{{3.9603823703568296`*^9, 
+  3.960382374291766*^9}},ExpressionUUID->"056a06a5-1058-466d-a611-\
+7d69f5a7b5a4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"joinedData", "=", 
+   RowBox[{"Flatten", "[", 
+    RowBox[{"data", ",", "2"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"ToTabular", "[", 
+  RowBox[{"Join", "@", "joinedData"}], "]"}]}], "Input",
+ CellChangeTimes->{
+  3.9603822530078373`*^9, 3.960382510568363*^9, {3.960382586123686*^9, 
+   3.960382611664819*^9}, {3.9603834111442347`*^9, 3.960383428567683*^9}, {
+   3.960383499247223*^9, 3.9603835012131767`*^9}},
+ CellLabel->
+  "In[158]:=",ExpressionUUID->"731d914b-50a7-4deb-ba34-f232692a3318"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 150, "ColumnCount" -> 4, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {"GDP", "Real64"}, {
+         "Type", "String"}}, Alignment -> Left], "Backend" -> 
+      "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-8f35ee56-a66c-4a49-8071-c8b3b5a761a4", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Real64"|>, 
+           "Type" -> <|"ElementType" -> "String"|>|>, "KeyColumns" -> None, 
+         "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             TabularColumn[<|"Data" -> {{3, CompressedData["
+1:eJwlz00o5AEAxuH/GrXaJGppDlO+NkkScpi2jTlokmxpkhQHTQ6UcFAkycHK
+YQ5CkSTKQVLrIDlQ2zYHpXZLUpRyEIfdHJSiJI+89dzfX3FyMDHwIQiCxeB9
+mWSRTS6fCROhiC+UU0k1dUT5RoxGmmihlTY66KKbHnrpZ4hhRhlnkilmSDHL
+AkussMYGm2yzwy77HPCLNEf85YxLrvnHPU9vkYI/kkM+EUqpoIYoDcT5Thud
+JOljiBEm+EGKeZZZZ5Of7HFImmNOOOeKW+544JlQRhB8Io8whZRRSS1R6mmk
+mVba6SJJLwMMM8Yk06SYY4lVNthihz0O+M0Rfzjlgitu+M89j7yQGfKTXAqI
+UEI5VdTxlRhxWkjwCi4dRxU=
+                  "], 
+                  "PeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPer\
+uPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruP\
+eruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruGermanyGermanyG\
+ermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGe\
+rmanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGer\
+manyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGerm\
+anyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGerma\
+nyGermanyGermanyGermanyAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngola"}, {}, None}, "ElementType" -> "String"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJztz8sVQDAUQMFnpQ4tKUEBdJO6/IKQ+AdlcI5bhIXFFDBRksVpICLqkYev
+AiUq1NBo0KKDQY8BFg4jJsxYsGLDDo8DJy78j289bmvqh0w=
+                 "], {}, None}, "ElementType" -> "Integer64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJxdlLlRA2EMhUUHLmGB4b7MDeYYgcFgMLCYM9xhhhhKUAlExC7BJagEl+AS
+XALBfgqEkzfv+XsjbfBr+uOr/zklIr/Cz3a11q1aZR/dIT/QxEkrc3aUOTnJ
+nJ1mTjRzrv+4s8zpeeaknTlvZ84uMqeXmZNO5ryTObvKnF5nTrqZ827m7CZz
+eps56WXOe5kr2GMc+8dc8oq5RXwHc5V8wJwq9maOkY+ZM4g97+Bi/j1c7PUA
+R94s4cg9PFo+1jrEj/GKfvdrHeHliX3Jf/ATfPHM/uRDfAPVF74HP8I30eqV
+PfETfInaG3viG+/sSW5zaMG+C+gM+SI6S76MRm8FnSdfQ6O3ji6RN1F6jrdV
+dJP/6Snv1jbIt/H0HK/0jHct9JR37fH+9+DoOV7jHsR9oKe8e4/7cAhHz/Ea
+9yLuBz3lLnjcj2M4eo7Xlv4BlwmGBQ==
+                 "], {}, None}, "ElementType" -> "Real64"|>], 
+             TabularColumn[<|"Data" -> {{3, CompressedData["
+1:eJwlz4FGWAEAQNFXa7bZZlnTslmpNCs1y5otm6IojaJsLEppoxRFKYqmUSxF
+sRRFKRalsbFsNMpisRQbS2NRFo2y2Gg2Soddzgfc2Iq6otqQIAgGgv8d4yRn
+ieQSsVwhmevcJIMs8sjnHg8o4yHV1NJIM22000UP/QwyynOmeMkbZnjPB5b4
+xCrf+M4WP/nFX/YJM3GcM0RwgWgSSOQaadwmkxzuUsh9SiinkhrqaaKVJzyl
+m2cMMMwYE7zgNW+ZZZ6PLPOFr6yzyTa77PGPkNAgOMopwjnPReK4TAqp3OIO
+2eRSQBHFlPKIKupooIXHdNBJL30MMcI4k7ximnfMscAin1lhjQ1+sMNv/nBA
+6JEgOMFpzhFFDPEkcZUbpHMIA3pJuA==
+                  "], 
+                  "NominalRealNominalRealNominalRealNominalRealNominalRealNomi\
+nalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNomin\
+alRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNomina\
+lRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominal\
+RealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalR\
+ealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRe\
+alNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRea\
+lNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalReal\
+NominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealN\
+ominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNo\
+minalRealNominalRealNominalRealNominalRealNominalRealNominalReal"}, {}, None},
+                "ElementType" -> "String"|>]}}]|>|>], Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {
+        1 -> String, 2 -> Number, 3 -> Number, 4 -> String}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Real64TabularHeader"], 4 -> 
+         TemplateBox[{"\"Type\""}, "StringTabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 5, 2 -> 6, 3 -> 5, 4 -> 5}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 5}, 2 -> {3, 6}, 3 -> {3, 5}, 4 -> {3, 5}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{
+  3.960382254152252*^9, {3.960382417197373*^9, 3.960382444910499*^9}, {
+   3.960382589857369*^9, 3.960382612460329*^9}, {3.9603826898435717`*^9, 
+   3.960382690568557*^9}, {3.9603833992344007`*^9, 3.960383433819716*^9}, 
+   3.960383501834791*^9},
+ CellLabel->
+  "Out[159]=",ExpressionUUID->"ea879774-8a68-4b7c-9088-633c58deb49d"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. Merge with other data according to some keys", "Section",
+ CellChangeTimes->{{3.9603814743517647`*^9, 3.96038147446268*^9}, {
+  3.960382629233279*^9, 
+  3.960382640001082*^9}},ExpressionUUID->"b5411c35-2aa6-4c08-a8df-\
+fae55f6d1496"],
+
+Cell[TextData[{
+ "Suppose we have another data frame called ",
+ StyleBox["otherData", "Input",
+  FontSize->14]
+}], "Text",
+ CellChangeTimes->{{3.960382695501865*^9, 
+  3.960382708349612*^9}},ExpressionUUID->"1fcf9367-907b-4bb0-bdc5-\
+76de6632ff9c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"otherData", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"<|", 
+      RowBox[{
+       RowBox[{"\"\<Country\>\"", "->", "country"}], ",", 
+       RowBox[{"\"\<Year\>\"", "->", 
+        RowBox[{"1999", "+", "i"}]}], ",", 
+       RowBox[{"\"\<Variable\>\"", "->", 
+        RowBox[{"Which", "[", 
+         RowBox[{
+          RowBox[{"country", "===", "\"\<Peru\>\""}], ",", 
+          RowBox[{"150", "+", 
+           RowBox[{"0.35", "*", "i"}]}], ",", 
+          RowBox[{"country", "===", "\"\<Germany\>\""}], ",", 
+          RowBox[{"200", "+", 
+           RowBox[{"0.65", "*", "i"}]}], ",", "True", ",", 
+          RowBox[{"100", "+", 
+           RowBox[{"0.15", "*", "i"}]}]}], "]"}]}]}], "|>"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"country", ",", "countries"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "25"}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"ToTabular", "@", 
+  RowBox[{"Flatten", "[", "otherData", "]"}]}]}], "Input",
+ CellChangeTimes->{{3.960383530864565*^9, 3.9603835542945213`*^9}},
+ CellLabel->
+  "In[335]:=",ExpressionUUID->"6cccd560-b8a0-4167-9f3b-1fdb75659677"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 150000, "ColumnCount" -> 3, "ColumnTypes" -> 
+      Grid[{{"Country", 
+          TypeSpecifier["Entity"]["Country", "String"]}, {
+         "Year", "Integer64"}, {"Variable", "Real64"}}, Alignment -> Left], 
+      "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-958f6e00-bf8e-47d5-a6d8-899ac5aea242", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> 
+   TemplateBox[<|
+     "State" -> "LiveTabularReference", "UUID" -> 
+      "Tabular-958f6e00-bf8e-47d5-a6d8-899ac5aea242", "CoreBox" -> 
+      TableViewBox[
+        Dynamic[
+         FrontEnd`TabularReference[
+         "Tabular-958f6e00-bf8e-47d5-a6d8-899ac5aea242"]], Expression, 
+        AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+        DefaultBaseStyle -> "TabularTableview", HeaderSize -> {3, Automatic}, 
+        TableViewBoxAlignment -> <|
+         "ColumnsIndexed" -> {1 -> Left, 2 -> Right, 3 -> Right}|>, 
+        TableViewBoxFieldType -> <|
+         "ColumnsIndexed" -> {1 -> Expression, 2 -> Number, 3 -> Number}|>, 
+        TableViewBoxHeaderItemSize -> <|"ColumnsIndexed" -> {1 -> 1.5}|>, 
+        TableViewBoxHeaders -> <|
+         "ColumnsIndexed" -> {
+           1 -> TemplateBox[<|
+              "LabelBoxes" -> "\"Country\"", "TypeBoxes" -> 
+               RowBox[{"\"Entity\"", "::[", 
+                  RowBox[{"\"Country\"", ",", "\"String\""}], "]"}], 
+               "DescriptorBoxes" -> "\"Country\""|>, 
+              "EntityWithDescriptorTabularHeader"], 2 -> 
+            TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+            TemplateBox[{"\"Variable\""}, "Real64TabularHeader"]}|>, 
+        TableViewBoxItemDisplayRules -> <|
+         "Columns" -> {{{
+             Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+          "ColumnsIndexed" -> {
+           1 -> <|Blank[Entity] :> (Tabular`Typesetting`SafeEvaluate[
+                ToBoxes[
+                 TraditionalForm[#]]]& )|>, 
+            2 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>, 
+            3 -> <|Blank[Real] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+              Function[{Tabular`Typesetting`TableView`Private`num$}, 
+                Tabular`NumberListFormat[
+                Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+                 "ScientificFormQ" -> False, "SuffixFunction" -> None, 
+                 "SuffixQ" -> False, ScientificNotationThreshold -> {
+                   DirectedInfinity[-1], 
+                   DirectedInfinity[1]}][
+                Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+        TableViewBoxItemSize -> <|
+         "ColumnsIndexed" -> {1 -> 20, 2 -> 6, 3 -> 6}|>, 
+        ImageSize -> {{357.11833333333334`, 372.11833333333334`}, {273., 
+         273.}}], "Snapshot" -> 
+      Tabular[<|"RawSchema" -> <|
+          "ColumnProperties" -> <|
+            "Country" -> <|
+              "ElementType" -> TypeSpecifier["Entity"]["Country", "String"]|>,
+              "Year" -> <|"ElementType" -> "Integer64"|>, 
+             "Variable" -> <|"ElementType" -> "Real64"|>|>, "KeyColumns" -> 
+           None, "Backend" -> "WolframKernel"|>, 
+         "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+               TabularColumn[<|
+                "Data" -> {
+                  10, {{{3, {0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110}, 
+                    "AfghanistanAfghanistanAfghanistanAfghanistanAfghanistanAf\
+ghanistanAfghanistanAfghanistanAfghanistanAfghanistan"}, {}, None}}, None}, 
+                 "ElementType" -> 
+                 TypeSpecifier["Entity"]["Country", "String"]|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 
+                   2008, 2009}, {}, None}, "ElementType" -> "Integer64"|>], 
+               
+               TabularColumn[<|
+                "Data" -> {{100.15, 100.3, 100.45, 100.6, 100.75, 100.9, 
+                   101.05, 101.2, 101.35, 101.5}, {}, None}, "ElementType" -> 
+                 "Real64"|>]}}]|>|>], "RegionSnapshot" -> {
+        Span[1, 10], 
+        Span[1, 3]}, "DimensionsSnapshot" -> {150000, 3}|>, 
+     "TabularReferenceWrapper"], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {2 -> {3, 6}, 3 -> {3, 6}, 1 -> Missing[]}|>|>,
+  "TabularRef"]], "Output",
+ CellChangeTimes->{{3.960383555589973*^9, 3.9603835662470627`*^9}, {
+   3.960390193483717*^9, 3.960390199831365*^9}, 3.9603904749500647`*^9},
+ CellLabel->
+  "Out[336]=",ExpressionUUID->"22f608dd-8e1a-48cf-b7df-3dba308677d9"]
+}, Open  ]],
+
+Cell["\<\
+We want to correctly merge joinedData and otherData to match the columns \
+\[OpenCurlyDoubleQuote]Country\[CloseCurlyDoubleQuote] and \
+\[OpenCurlyDoubleQuote]Year\[CloseCurlyDoubleQuote]\
+\>", "Text",
+ CellChangeTimes->{{3.960383102810635*^9, 
+  3.960383134868928*^9}},ExpressionUUID->"f512d523-d0ca-44ab-b268-\
+e9d39f521c69"],
+
+Cell[CellGroupData[{
+
+Cell["This is called a many-to-one merge", "Item",
+ CellChangeTimes->{{3.960383949972958*^9, 3.960383958974683*^9}, {
+  3.960383998511154*^9, 
+  3.9603839991137037`*^9}},ExpressionUUID->"7ab7f3d9-c327-4164-b4c2-\
+08577c7591a2"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"list1", "=", "joinedData"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"list2", "=", 
+   RowBox[{"Flatten", "[", "otherData", "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.9603833404590063`*^9, 3.960383340462632*^9}, {
+  3.96038337053421*^9, 3.9603833789977694`*^9}, {3.960383512395603*^9, 
+  3.960383515829475*^9}, {3.960383835912919*^9, 3.9603838629363213`*^9}},
+ CellLabel->
+  "In[337]:=",ExpressionUUID->"d7dd7f22-a3d2-46f3-b782-ff67aa4edcdf"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"dsJ", "=", 
+   RowBox[{"Dataset", "[", "list1", "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"dsO", "=", 
+   RowBox[{"Dataset", "[", "list2", "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.960383882618504*^9, 3.960383886618464*^9}},
+ CellLabel->
+  "In[173]:=",ExpressionUUID->"6d7c6dfa-8615-4cbd-839b-1b2cae50ac44"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"merged", "=", 
+  RowBox[{"ToTabular", "[", 
+   RowBox[{"Normal", "[", 
+    RowBox[{"JoinAcross", "[", 
+     RowBox[{"dsJ", ",", "dsO", ",", 
+      RowBox[{"{", 
+       RowBox[{"\"\<Country\>\"", ",", "\"\<Year\>\""}], "}"}]}], "]"}], 
+    "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.960383892042644*^9, 3.960383938355308*^9}},
+ CellLabel->
+  "In[177]:=",ExpressionUUID->"25f35781-4a64-49bf-8a09-2035f2082543"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "Summary" -> 
+   TemplateBox[<|
+     "RowCount" -> 150, "ColumnCount" -> 5, "ColumnTypes" -> 
+      Grid[{{"Country", "String"}, {"Year", "Integer64"}, {"GDP", "Real64"}, {
+         "Type", "String"}, {"Variable", "Real64"}}, Alignment -> Left], 
+      "Backend" -> "Tabular`Backend`WolframKernel", "UUID" -> 
+      "Tabular-a72fea80-5aa5-4770-abd9-5e03bc25d959", "Form" -> StandardForm, 
+      "Interpretable" -> True|>, "TabularSummary", 
+     BaseStyle -> (DynamicUpdating -> True)], "Main" -> TableViewBox[
+     Tabular[<|
+      "RawSchema" -> <|
+        "ColumnProperties" -> <|
+          "Country" -> <|"ElementType" -> "String"|>, 
+           "Year" -> <|"ElementType" -> "Integer64"|>, 
+           "GDP" -> <|"ElementType" -> "Real64"|>, 
+           "Type" -> <|"ElementType" -> "String"|>, 
+           "Variable" -> <|"ElementType" -> "Real64"|>|>, "KeyColumns" -> 
+         None, "Backend" -> "WolframKernel"|>, 
+       "BackendData" -> <|"ColumnData" -> DataStructure["ColumnTable", {{
+             TabularColumn[<|"Data" -> {{3, CompressedData["
+1:eJwlz00o5AEAxuH/GrXaJGppDlO+NkkScpi2jTlokmxpkhQHTQ6UcFAkycHK
+YQ5CkSTKQVLrIDlQ2zYHpXZLUpRyEIfdHJSiJI+89dzfX3FyMDHwIQiCxeB9
+mWSRTS6fCROhiC+UU0k1dUT5RoxGmmihlTY66KKbHnrpZ4hhRhlnkilmSDHL
+AkussMYGm2yzwy77HPCLNEf85YxLrvnHPU9vkYI/kkM+EUqpoIYoDcT5Thud
+JOljiBEm+EGKeZZZZ5Of7HFImmNOOOeKW+544JlQRhB8Io8whZRRSS1R6mmk
+mVba6SJJLwMMM8Yk06SYY4lVNthihz0O+M0Rfzjlgitu+M89j7yQGfKTXAqI
+UEI5VdTxlRhxWkjwCi4dRxU=
+                  "], 
+                  "PeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPer\
+uPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruP\
+eruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruPeruGermanyGermanyG\
+ermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGe\
+rmanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGer\
+manyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGerm\
+anyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGermanyGerma\
+nyGermanyGermanyGermanyAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaAngolaA\
+ngolaAngola"}, {}, None}, "ElementType" -> "String"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJztz8sVQDAUQMFnpQ4tKUEBdJO6/IKQ+AdlcI5bhIXFFDBRksVpICLqkYev
+AiUq1NBo0KKDQY8BFg4jJsxYsGLDDo8DJy78j289bmvqh0w=
+                 "], {}, None}, "ElementType" -> "Integer64"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJxdlLlRA2EMhUUHLmGB4b7MDeYYgcFgMLCYM9xhhhhKUAlExC7BJagEl+AS
+XALBfgqEkzfv+XsjbfBr+uOr/zklIr/Cz3a11q1aZR/dIT/QxEkrc3aUOTnJ
+nJ1mTjRzrv+4s8zpeeaknTlvZ84uMqeXmZNO5ryTObvKnF5nTrqZ827m7CZz
+eps56WXOe5kr2GMc+8dc8oq5RXwHc5V8wJwq9maOkY+ZM4g97+Bi/j1c7PUA
+R94s4cg9PFo+1jrEj/GKfvdrHeHliX3Jf/ATfPHM/uRDfAPVF74HP8I30eqV
+PfETfInaG3viG+/sSW5zaMG+C+gM+SI6S76MRm8FnSdfQ6O3ji6RN1F6jrdV
+dJP/6Snv1jbIt/H0HK/0jHct9JR37fH+9+DoOV7jHsR9oKe8e4/7cAhHz/Ea
+9yLuBz3lLnjcj2M4eo7Xlv4BlwmGBQ==
+                 "], {}, None}, "ElementType" -> "Real64"|>], 
+             TabularColumn[<|"Data" -> {{3, CompressedData["
+1:eJwlz4FGWAEAQNFXa7bZZlnTslmpNCs1y5otm6IojaJsLEppoxRFKYqmUSxF
+sRRFKRalsbFsNMpisRQbS2NRFo2y2Gg2Soddzgfc2Iq6otqQIAgGgv8d4yRn
+ieQSsVwhmevcJIMs8sjnHg8o4yHV1NJIM22000UP/QwyynOmeMkbZnjPB5b4
+xCrf+M4WP/nFX/YJM3GcM0RwgWgSSOQaadwmkxzuUsh9SiinkhrqaaKVJzyl
+m2cMMMwYE7zgNW+ZZZ6PLPOFr6yzyTa77PGPkNAgOMopwjnPReK4TAqp3OIO
+2eRSQBHFlPKIKupooIXHdNBJL30MMcI4k7ximnfMscAin1lhjQ1+sMNv/nBA
+6JEgOMFpzhFFDPEkcZUbpHMIA3pJuA==
+                  "], 
+                  "NominalRealNominalRealNominalRealNominalRealNominalRealNomi\
+nalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNomin\
+alRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNomina\
+lRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominal\
+RealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalR\
+ealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRe\
+alNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRea\
+lNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalReal\
+NominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealN\
+ominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNominalRealNo\
+minalRealNominalRealNominalRealNominalRealNominalRealNominalReal"}, {}, None},
+                "ElementType" -> "String"|>], 
+             TabularColumn[<|"Data" -> {CompressedData["
+1:eJxF0jEoRVEcgPEry7NYWJRFpGzKQkpKmSwopQw8kfcMBmWSUclCST3TK2Vh
+lMXCKE8pJYOUksmgLM/m3u+f8/3r9qvbvd/p3nN6yhszKy1Zlh3n11Ax9+Xx
+f1eLedaTWj7v+tDI50uzYppKp3U5Sadd6XQpnT6lM6h0RpXOpNKZVjoLSmdN
+6WwqnR2ls6d0jpROXemcK50rpXOrdBpK50W531lJ8t6A0h1T1p3V+E6ls610
+DpXOmdK5VjqPSudD6fxq7HM1SadX6QwrnSmls6R0tpTOvsY+KJ1LpXOndN6U
+zo/SKa0nea9tPslzHco63Uq3X+McK50RpTOh8R+UzpzSWVQ6FY1zrbHvSmdX
+6RwonZrSOVU6FxrnXOncaPx3pfOkdF6VzqfS+dY/fUjXEA==
+                 "], {}, None}, "ElementType" -> "Real64"|>]}}]|>|>], 
+     Expression, 
+     AppearanceElements -> {"RowHeaders", "ColumnHeaders", "ResizeArea"}, 
+     DefaultBaseStyle -> "TabularTableview", 
+     TableViewBoxAlignment -> <|
+      "ColumnsIndexed" -> {
+        1 -> Left, 2 -> Right, 3 -> Right, 4 -> Left, 5 -> Right}|>, 
+     TableViewBoxFieldType -> <|
+      "ColumnsIndexed" -> {
+        1 -> String, 2 -> Number, 3 -> Number, 4 -> String, 5 -> Number}|>, 
+     TableViewBoxHeaders -> <|
+      "ColumnsIndexed" -> {
+        1 -> TemplateBox[{"\"Country\""}, "StringTabularHeader"], 2 -> 
+         TemplateBox[{"\"Year\""}, "Integer64TabularHeader"], 3 -> 
+         TemplateBox[{"\"GDP\""}, "Real64TabularHeader"], 4 -> 
+         TemplateBox[{"\"Type\""}, "StringTabularHeader"], 5 -> 
+         TemplateBox[{"\"Variable\""}, "Real64TabularHeader"]}|>, 
+     TableViewBoxItemDisplayRules -> <|
+      "Columns" -> {{{Blank[Missing] -> (MakeBoxes[#, TraditionalForm]& )}}}, 
+       "ColumnsIndexed" -> {
+        2 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 0, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         3 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>, 
+         5 -> <|Blank[Real] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]], Blank[Integer] :> 
+           Function[{Tabular`Typesetting`TableView`Private`num$}, 
+             Tabular`NumberListFormat[
+             Tabular, "Digits" -> 2, "RemoveSign" -> Identity, 
+              "ScientificFormQ" -> False, "SuffixFunction" -> None, "SuffixQ" -> 
+              False, ScientificNotationThreshold -> {
+                DirectedInfinity[-1], 
+                DirectedInfinity[1]}][
+             Tabular`Typesetting`TableView`Private`num$]]|>}|>, 
+     TableViewBoxItemSize -> <|
+      "ColumnsIndexed" -> {1 -> 5, 2 -> 6, 3 -> 5, 4 -> 5, 5 -> 6}|>], 
+   "ItemSizeConstraints" -> <|
+    "ColumnsIndexed" -> {
+      1 -> {3, 5}, 2 -> {3, 6}, 3 -> {3, 5}, 4 -> {3, 5}, 5 -> {3, 6}}|>|>,
+  "Tabular"]], "Output",
+ CellChangeTimes->{{3.960383915499614*^9, 3.9603839385521507`*^9}},
+ CellLabel->
+  "Out[177]=",ExpressionUUID->"d66a2c25-56e3-443b-81b7-2413acf16834"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1273, 848},
+WindowMargins->{{Automatic, 56}, {36, Automatic}},
+Magnification:>1.5 Inherited,
+FrontEndVersion->"14.2 for Mac OS X ARM (64-bit) (March 16, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b6a8dfac-d3bb-4f10-9d23-52279b3264e1"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 179, 3, 99, "Section",ExpressionUUID->"494a2ff5-b74d-40e7-ba47-eb5e23babcaa"],
+Cell[CellGroupData[{
+Cell[780, 29, 245, 4, 65, "Subsubsection",ExpressionUUID->"3c199640-9fdb-4596-9fc4-e07bacd5d541"],
+Cell[1028, 35, 2087, 53, 258, "Input",ExpressionUUID->"106a257b-fdf3-49be-a82e-2a1e10118983"],
+Cell[3118, 90, 264, 7, 50, "Text",ExpressionUUID->"611598e2-b8f6-4f0b-a8af-b069114e0955"],
+Cell[CellGroupData[{
+Cell[3407, 101, 373, 9, 44, "Input",ExpressionUUID->"c08d2311-45a5-42e2-a3a6-64cb7832eb92"],
+Cell[3783, 112, 4698, 95, 135, "Output",ExpressionUUID->"6223e34d-ec28-4054-b0a6-2aec95a71182"]
+}, Open  ]],
+Cell[8496, 210, 263, 7, 50, "Text",ExpressionUUID->"431419b8-ea0c-4aac-8257-790a603814f0"],
+Cell[CellGroupData[{
+Cell[8784, 221, 371, 9, 44, "Input",ExpressionUUID->"4eb59582-e640-4bdc-bb06-40c069b26169"],
+Cell[9158, 232, 4692, 95, 135, "Output",ExpressionUUID->"34834d26-2bab-46a9-9a7e-81a80cdf96ed"]
+}, Open  ]],
+Cell[13865, 330, 262, 7, 50, "Text",ExpressionUUID->"6a0c8c81-bbe8-41da-8539-1098410de117"],
+Cell[CellGroupData[{
+Cell[14152, 341, 372, 9, 44, "Input",ExpressionUUID->"3a571166-494f-4ea8-9c3e-a7e9e1bb5ded"],
+Cell[14527, 352, 4664, 94, 135, "Output",ExpressionUUID->"2243f49c-9061-4d92-a763-7bbf2b59035e"]
+}, Open  ]],
+Cell[19206, 449, 184, 3, 50, "Text",ExpressionUUID->"0aa9ed95-dddc-435d-9f92-9e454d62046a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19427, 457, 200, 3, 65, "Subsubsection",ExpressionUUID->"e3e2fdfb-3d79-4adc-99ae-9317f8cff478"],
+Cell[19630, 462, 379, 8, 50, "Text",ExpressionUUID->"2b7254a8-bddc-43f1-8ae4-e3327b537536"],
+Cell[CellGroupData[{
+Cell[20034, 474, 258, 5, 44, "Input",ExpressionUUID->"a2f1a784-b1d7-4dc9-ad87-c06d6b75065d"],
+Cell[20295, 481, 4832, 98, 285, "Output",ExpressionUUID->"dd2c623d-84d7-404c-8b7d-14721b86f940"]
+}, Open  ]],
+Cell[25142, 582, 230, 7, 50, "Text",ExpressionUUID->"056a06a5-1058-466d-a611-7d69f5a7b5a4"],
+Cell[CellGroupData[{
+Cell[25397, 593, 541, 12, 74, "Input",ExpressionUUID->"731d914b-50a7-4deb-ba34-f232692a3318"],
+Cell[25941, 607, 7912, 138, 435, "Output",ExpressionUUID->"ea879774-8a68-4b7c-9088-633c58deb49d"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33914, 752, 242, 4, 99, "Section",ExpressionUUID->"b5411c35-2aa6-4c08-a8df-fae55f6d1496"],
+Cell[34159, 758, 248, 7, 50, "Text",ExpressionUUID->"1fcf9367-907b-4bb0-bdc5-76de6632ff9c"],
+Cell[CellGroupData[{
+Cell[34432, 769, 1165, 29, 166, "Input",ExpressionUUID->"6cccd560-b8a0-4167-9f3b-1fdb75659677"],
+Cell[35600, 800, 6062, 114, 435, "Output",ExpressionUUID->"22f608dd-8e1a-48cf-b7df-3dba308677d9"]
+}, Open  ]],
+Cell[41677, 917, 337, 7, 50, "Text",ExpressionUUID->"f512d523-d0ca-44ab-b268-e9d39f521c69"],
+Cell[CellGroupData[{
+Cell[42039, 928, 227, 4, 46, "Item",ExpressionUUID->"7ab7f3d9-c327-4164-b4c2-08577c7591a2"],
+Cell[42269, 934, 495, 10, 74, "Input",ExpressionUUID->"d7dd7f22-a3d2-46f3-b782-ff67aa4edcdf"],
+Cell[42767, 946, 351, 9, 74, "Input",ExpressionUUID->"6d7c6dfa-8615-4cbd-839b-1b2cae50ac44"],
+Cell[CellGroupData[{
+Cell[43143, 959, 437, 11, 44, "Input",ExpressionUUID->"25f35781-4a64-49bf-8a09-2035f2082543"],
+Cell[43583, 972, 9401, 164, 435, "Output",ExpressionUUID->"d66a2c25-56e3-443b-81b7-2413acf16834"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
