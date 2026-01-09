@@ -1,0 +1,791 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     38018,        783]
+NotebookOptionsPosition[     35081,        721]
+NotebookOutlinePosition[     36853,        763]
+CellTagsIndexPosition[     36775,        758]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["", "SlideShowNavigationBar", "FirstSlide",
+ CellTags->
+  "SlideShowHeader",ExpressionUUID->"3009c74e-3211-4a51-a4bb-073648a9f438"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{
+      "Brazil", "China", "Japan", "South Korea", "United States", "Peru", 
+       "Argentina", "Chile", "Germany", "Canada", "Mexico"}, {{{1, 2}, {2, 
+       3}, {2, 4}, {2, 5}, {6, 2}, {1, 7}, {8, 7}, {8, 1}, {8, 5}, {6, 8}, {1,
+        9}, {6, 5}, {5, 10}, {5, 2}, {1, 5}, {6, 1}, {5, 11}}, Null}, {
+      EdgeStyle -> {DirectedEdge["Peru", "Chile"] -> Directive[
+           RGBColor[1, 0, 0], 
+           Dashing[{Small, Small}]], DirectedEdge["Peru", "United States"] -> 
+         Directive[
+           RGBColor[0, 0, 1], 
+           Thickness[Large]], DirectedEdge["Brazil", "Germany"] -> Directive[
+           RGBColor[0, 0, 1], 
+           Thickness[Large]], DirectedEdge["China", "United States"] -> 
+         Directive[
+           RGBColor[0, 1, 0], 
+           Thickness[Large]], DirectedEdge["Chile", "Brazil"] -> Directive[
+           RGBColor[1, 0, 0], 
+           Dashing[{Small, Small}]], DirectedEdge["Chile", "United States"] -> 
+         Directive[
+           RGBColor[1, 0, 0], 
+           Dashing[{Small, Small}]], DirectedEdge["Peru", "China"] -> 
+         Directive[
+           RGBColor[0, 1, 0], 
+           Thickness[Large]], DirectedEdge["Brazil", "United States"] -> 
+         Directive[
+           GrayLevel[0.5], 
+           Thickness[Tiny]], DirectedEdge["Chile", "Argentina"] -> Directive[
+           RGBColor[1, 0, 0], 
+           Dashing[{Small, Small}]], DirectedEdge["Brazil", "China"] -> 
+         Directive[
+           RGBColor[0, 1, 0], 
+           Thickness[Large]], DirectedEdge["Brazil", "Argentina"] -> Directive[
+           RGBColor[1, 0, 0], 
+           Dashing[{Small, Small}]], DirectedEdge["United States", "Mexico"] -> 
+         Directive[
+           GrayLevel[0.5], 
+           Thickness[Tiny]], DirectedEdge["Peru", "Brazil"] -> Directive[
+           GrayLevel[0.5], 
+           Thickness[Tiny]], DirectedEdge["China", "Japan"] -> Directive[
+           RGBColor[0, 1, 0], 
+           Thickness[Large]], DirectedEdge["China", "South Korea"] -> 
+         Directive[
+           RGBColor[0, 1, 0], 
+           Thickness[Large]], DirectedEdge["United States", "China"] -> 
+         Directive[
+           RGBColor[0, 0, 1], 
+           Thickness[Large]], DirectedEdge["United States", "Canada"] -> 
+         Directive[
+           RGBColor[0, 0, 1], 
+           Thickness[Large]]}, GraphLayout -> Automatic, ImageSize -> Large, 
+       VertexLabels -> {Automatic}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+        Medium], 
+        {RGBColor[0, 1, 0], Thickness[Large], 
+         ArrowBox[{{1.0116593181362783`, 0.7942405166273437}, {
+          2.2090693477410297`, 0.8841530231929207}}, 0.03252143572423573]}, 
+        {GrayLevel[0.5], Thickness[Tiny], 
+         ArrowBox[{{1.0116593181362783`, 0.7942405166273437}, {
+          1.4723895741234563`, 1.8606858693576993`}}, 0.03252143572423573]}, 
+        {RGBColor[1, 0, 0], Dashing[{Small, Small}], 
+         ArrowBox[{{1.0116593181362783`, 0.7942405166273437}, {
+          0.24141180164698084`, 0.7127578367226454}}, 0.03252143572423573]}, 
+        {RGBColor[0, 0, 1], Thickness[Large], 
+         ArrowBox[{{1.0116593181362783`, 0.7942405166273437}, {0., 
+          0.06205035120576885}}, 0.03252143572423573]}, 
+        {RGBColor[0, 1, 0], Thickness[Large], 
+         ArrowBox[{{2.2090693477410297`, 0.8841530231929207}, {
+          3.3243823826896968`, 0.9415161149258156}}, 0.03252143572423573]}, 
+        {RGBColor[0, 1, 0], Thickness[Large], 
+         ArrowBox[{{2.2090693477410297`, 0.8841530231929207}, {
+          2.894105116116796, 0.}}, 0.03252143572423573]}, 
+        {RGBColor[0, 1, 0], Thickness[Large], 
+         ArrowBox[
+          BezierCurveBox[{{2.2090693477410297`, 0.8841530231929207}, {
+           1.6801476700600644`, 1.2512792738669385`}, {1.4723895741234563`, 
+           1.8606858693576993`}}], 0.03252143572423573]}, 
+        {RGBColor[0, 0, 1], Thickness[Large], 
+         ArrowBox[
+          BezierCurveBox[{{1.4723895741234563`, 1.8606858693576993`}, {
+           2.001311251804428, 1.4935596186836801`}, {2.2090693477410297`, 
+           0.8841530231929207}}], 0.03252143572423573]}, 
+        {RGBColor[0, 0, 1], Thickness[Large], 
+         ArrowBox[{{1.4723895741234563`, 1.8606858693576993`}, {
+          1.004703168781472, 2.908880468193983}}, 0.03252143572423573]}, 
+        {GrayLevel[0.5], Thickness[Tiny], 
+         ArrowBox[{{1.4723895741234563`, 1.8606858693576993`}, {
+          2.007270471177209, 2.8621839994117924`}}, 0.03252143572423573]}, 
+        {GrayLevel[0.5], Thickness[Tiny], 
+         ArrowBox[{{1.512275242816339, 1.1921835099512483`}, {
+          1.0116593181362783`, 0.7942405166273437}}, 0.03252143572423573]}, 
+        {RGBColor[0, 1, 0], Thickness[Large], 
+         ArrowBox[{{1.512275242816339, 1.1921835099512483`}, {
+          2.2090693477410297`, 0.8841530231929207}}, 0.03252143572423573]}, 
+        {RGBColor[0, 0, 1], Thickness[Large], 
+         ArrowBox[{{1.512275242816339, 1.1921835099512483`}, {
+          1.4723895741234563`, 1.8606858693576993`}}, 0.03252143572423573]}, 
+        {RGBColor[1, 0, 0], Dashing[{Small, Small}], 
+         ArrowBox[{{1.512275242816339, 1.1921835099512483`}, {
+          0.7320866094538531, 1.371246653898742}}, 0.03252143572423573]}, 
+        {RGBColor[1, 0, 0], Dashing[{Small, Small}], 
+         ArrowBox[{{0.7320866094538531, 1.371246653898742}, {
+          1.0116593181362783`, 0.7942405166273437}}, 0.03252143572423573]}, 
+        {RGBColor[1, 0, 0], Dashing[{Small, Small}], 
+         ArrowBox[{{0.7320866094538531, 1.371246653898742}, {
+          1.4723895741234563`, 1.8606858693576993`}}, 0.03252143572423573]}, 
+        {RGBColor[1, 0, 0], Dashing[{Small, Small}], 
+         ArrowBox[{{0.7320866094538531, 1.371246653898742}, {
+          0.24141180164698084`, 0.7127578367226454}}, 
+          0.03252143572423573]}}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{1.0116593181362783`, 0.7942405166273437}, 
+          0.03252143572423573], 
+         InsetBox["\<\"Brazil\"\>", 
+          Offset[{2, 2}, {1.0441807538605141, 0.8267619523515795}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.2090693477410297`, 0.8841530231929207}, 
+          0.03252143572423573], 
+         InsetBox["\<\"China\"\>", 
+          Offset[{2, 2}, {2.2415907834652655, 0.9166744589171564}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.3243823826896968`, 0.9415161149258156}, 
+          0.03252143572423573], 
+         InsetBox["\<\"Japan\"\>", 
+          Offset[{2, 2}, {3.3569038184139326, 0.9740375506500513}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.894105116116796, 0.}, 0.03252143572423573], 
+         InsetBox["\<\"South Korea\"\>", 
+          Offset[{2, 2}, {2.9266265518410317, 0.03252143572423573}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.4723895741234563`, 1.8606858693576993`}, 
+          0.03252143572423573], 
+         InsetBox["\<\"United States\"\>", 
+          Offset[{2, 2}, {1.504911009847692, 1.8932073050819351}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.512275242816339, 1.1921835099512483`}, 
+          0.03252143572423573], 
+         InsetBox["\<\"Peru\"\>", 
+          Offset[{2, 2}, {1.544796678540575, 1.2247049456754842}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.24141180164698084`, 0.7127578367226454}, 
+          0.03252143572423573], 
+         InsetBox["\<\"Argentina\"\>", 
+          Offset[{2, 2}, {0.27393323737121655, 0.7452792724468811}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.7320866094538531, 1.371246653898742}, 
+          0.03252143572423573], 
+         InsetBox["\<\"Chile\"\>", 
+          Offset[{2, 2}, {0.7646080451780888, 1.4037680896229778}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0., 0.06205035120576885}, 0.03252143572423573], 
+         InsetBox["\<\"Germany\"\>", 
+          Offset[{2, 2}, {0.03252143572423573, 0.09457178693000458}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.004703168781472, 2.908880468193983}, 0.03252143572423573],
+          InsetBox["\<\"Canada\"\>", 
+          Offset[{2, 2}, {1.0372246045057079, 2.941401903918219}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.007270471177209, 2.8621839994117924`}, 
+          0.03252143572423573], 
+         InsetBox["\<\"Mexico\"\>", Offset[{2, 2}, 
+          {2.0397919069014447, 2.894705435136028}], ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->{334.1732795193179, 286.5405301882195}]], "Input",
+ CellMargins->{{92, 21}, {7, 24}},
+ CellChangeTimes->{
+  3.961194082480207*^9, {3.961194215771039*^9, 3.961194260495944*^9}, 
+   3.961194420647135*^9, 3.961194481723693*^9, 3.961194530575396*^9, {
+   3.961194564678945*^9, 3.961194565010254*^9}, 3.961194597255164*^9, {
+   3.961194635384659*^9, 3.96119465852859*^9}, 3.961194894914283*^9, {
+   3.961194941803906*^9, 3.9611949427085533`*^9}, {3.961197694029818*^9, 
+   3.961197696312682*^9}},
+ TextAlignment->Center,ExpressionUUID->"bb6213da-ef1f-4ef4-8ba7-17dacc4c4fd6"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Simulating Macroeconomic Shock Propagation
+in Interconnected Economies\
+\>", "Chapter",
+ CellMargins->{{92, 27}, {8, 15}},
+ CellChangeTimes->{{3.961194904731658*^9, 3.961194937673643*^9}},
+ TextAlignment->Center,ExpressionUUID->"92d9ed75-3f92-41a8-8267-905894cd2ee1"],
+
+Cell["\<\
+This is an overview of how I used trade data to build dynamic economic \
+networks and transformed them into a computational model of global influence. \
+The project blends data science, graph theory, and simulation, all powered by \
+the full capabilities of the Wolfram Language.\
+\>", "Text",
+ CellMargins->{{92, 21}, {5, 17}},
+ CellChangeTimes->{{3.9610772537445803`*^9, 3.9610772911116047`*^9}, {
+  3.961077806456779*^9, 3.961077838190295*^9}, {3.961193789050906*^9, 
+  3.961193792153472*^9}, {3.9611954170618277`*^9, 
+  3.961195438740225*^9}},ExpressionUUID->"4a81a2b4-a09f-43e4-9bdd-\
+1d16e02f6923"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "SlideShowNavigationBar",
+ CellTags->
+  "SlideShowHeader",ExpressionUUID->"296aac38-aa1c-481d-8c04-b334d57e840e"],
+
+Cell[CellGroupData[{
+
+Cell["Modeling the Trade Network", "Section",
+ CellChangeTimes->{{3.9610773388821783`*^9, 3.961077344082355*^9}, 
+   3.961195801742359*^9},ExpressionUUID->"32193636-af7a-46ff-9836-\
+d1046e5af9e7"],
+
+Cell["Standardized and processed GDP and trade data (1980\[Dash]2024)", "Item",
+ CellChangeTimes->{{3.961077345126708*^9, 3.961077356967887*^9}, 
+   3.961196146738462*^9},ExpressionUUID->"632a0ffb-08b1-4417-a549-\
+dea250be0c12"],
+
+Cell["\<\
+Visualized evolving trade relationships with recursive graphs\
+\>", "Item",
+ CellChangeTimes->{{3.961077345126708*^9, 3.961077372971017*^9}, 
+   3.9611961708308764`*^9},ExpressionUUID->"03d84775-1748-400f-9cfd-\
+903292cb1b8c"],
+
+Cell[CellGroupData[{
+
+Cell["Simulated economic shock propagation via Input-Output models", "Item",
+ CellChangeTimes->{{3.961077345126708*^9, 3.961077380644329*^9}, 
+   3.961196188443677*^9, {3.961196261022499*^9, 3.9611962626884336`*^9}, {
+   3.961196293005762*^9, 
+   3.961196304189835*^9}},ExpressionUUID->"915026b5-3e67-420d-a06c-\
+5d1d70957174"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{
+      "Brazil", "United States", "Argentina", "China", "Netherlands", 
+       "Germany", "Mexico", "Chile", "Japan", "Italy", "Russia"}, {{{1, 2}, {
+       1, 3}, {1, 4}, {1, 5}, {1, 6}, {1, 7}, {1, 8}, {1, 9}, {1, 10}, {1, 
+       11}}, Null}, {
+      EdgeStyle -> {DirectedEdge["Brazil", "China"] -> Directive[
+           Hue[0.014579813120714838`], 
+           Thickness[0.0013889809655815838`]], 
+         DirectedEdge["Brazil", "Japan"] -> Directive[
+           Hue[0.09917688717955579], 
+           Thickness[0.0006268451632496832]], 
+         DirectedEdge["Brazil", "United States"] -> Directive[
+           Hue[0.0005], 
+           Thickness[0.005]], DirectedEdge["Brazil", "Netherlands"] -> 
+         Directive[
+           Hue[0.018009215957884194`], 
+           Thickness[0.0010369841160866697`]], 
+         DirectedEdge["Brazil", "Chile"] -> Directive[
+           Hue[0.06010523688562033], 
+           Thickness[0.000657740684305263]], 
+         DirectedEdge["Brazil", "Germany"] -> Directive[
+           Hue[0.029381586068791005`], 
+           Thickness[0.0009780440899740048]], 
+         DirectedEdge["Brazil", "Russia"] -> Directive[
+           Hue[0.5], 
+           Thickness[0.0005]], DirectedEdge["Brazil", "Argentina"] -> 
+         Directive[
+           Hue[0.00822753357644071], 
+           Thickness[0.0020885108428446604`]], 
+         DirectedEdge["Brazil", "Mexico"] -> Directive[
+           Hue[0.053562893987114536`], 
+           Thickness[0.0007601944690882072]], DirectedEdge["Brazil", "Italy"] -> 
+         Directive[
+           Hue[0.1768247035557573], 
+           Thickness[0.000569617419607574]]}, 
+       EdgeWeight -> {41168686895, 17949473643, 12370701915, 9563516495, 
+        9093468021, 7356110768, 6539038765, 6292646059, 5836253089, 
+        5281052082}, GraphLayout -> Automatic, ImageSize -> Full, 
+       VertexLabels -> {Automatic}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+        Medium], 
+        {Hue[0.0005], Thickness[0.005], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {0., 0.}}, 
+          0.029946084541681087`]}, 
+        {Hue[0.00822753357644071], Thickness[0.0020885108428446604`], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          0.3287979746107146, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.014579813120714838`], Thickness[0.0013889809655815838`], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          0.6575959492214292, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.018009215957884194`], Thickness[0.0010369841160866697`], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          0.9863939238321437, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.029381586068791005`], Thickness[0.0009780440899740048], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          1.3151918984428583`, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.053562893987114536`], Thickness[0.0007601944690882072], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          1.643989873053573, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.06010523688562033], Thickness[0.000657740684305263], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          1.9727878476642875`, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.09917688717955579], Thickness[0.0006268451632496832], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          2.301585822275002, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.1768247035557573], Thickness[0.000569617419607574], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          2.6303837968857167`, 0.}}, 0.029946084541681087`]}, 
+        {Hue[0.5], Thickness[0.0005], 
+         ArrowBox[{{1.4795908857482156`, 0.3287979746107146}, {
+          2.9591817714964312`, 0.}}, 0.029946084541681087`]}}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{1.4795908857482156`, 0.3287979746107146}, 
+          0.029946084541681087], 
+         InsetBox["\<\"Brazil\"\>", 
+          Offset[{2, 2}, {1.5095369702898966, 0.35874405915239566}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {DiskBox[{0., 0.}, 0.029946084541681087], 
+         InsetBox["\<\"United States\"\>", 
+          Offset[{2, 2}, {0.029946084541681087, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.3287979746107146, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Argentina\"\>", 
+          Offset[{2, 2}, {0.35874405915239566, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.6575959492214292, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"China\"\>", 
+          Offset[{2, 2}, {0.6875420337631103, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.9863939238321437, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Netherlands\"\>", 
+          Offset[{2, 2}, {1.0163400083738248, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.3151918984428583`, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Germany\"\>", 
+          Offset[{2, 2}, {1.3451379829845393, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.643989873053573, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Mexico\"\>", 
+          Offset[{2, 2}, {1.673935957595254, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.9727878476642875`, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Chile\"\>", 
+          Offset[{2, 2}, {2.0027339322059685, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.301585822275002, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Japan\"\>", 
+          Offset[{2, 2}, {2.331531906816683, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.6303837968857167`, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Italy\"\>", 
+          Offset[{2, 2}, {2.6603298814273977, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.9591817714964312`, 0.}, 0.029946084541681087], 
+         InsetBox["\<\"Russia\"\>", 
+          Offset[{2, 2}, {2.9891278560381123, 0.029946084541681087}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->{704.4896380616286, Automatic}]], "Input",
+ TextAlignment->Left,ExpressionUUID->"0e4810ac-6248-4a9b-a6eb-19f8894a3b9b"],
+
+Cell[BoxData[
+ RowBox[{
+  GraphicsBox[
+   NamespaceBox["NetworkGraphics",
+    DynamicModuleBox[{Typeset`graph = HoldComplete[
+      Graph[{
+       "United States", "Netherlands", "Australia", "Brazil", "Germany", 
+        "France", "Belgium", "Japan", "China", "South Korea", 
+        "Singapore"}, {{{1, 2}, {1, 3}, {1, 4}, {2, 5}, {2, 6}, {2, 7}, {3, 
+        8}, {3, 9}, {3, 10}, {4, 9}, {4, 2}, {4, 11}}, Null}, {
+       EdgeStyle -> {DirectedEdge["Netherlands", "Belgium"] -> Directive[
+            Hue[0.5], 
+            Thickness[0.0005]], DirectedEdge["Netherlands", "France"] -> 
+          Directive[
+            Hue[0.14993329854066315`], 
+            Thickness[0.001846245932798767]], 
+          DirectedEdge["United States", "Australia"] -> Directive[
+            Hue[0.026361870975321264`], 
+            Thickness[0.000732989828606498]], DirectedEdge["Brazil", "China"] -> 
+          Directive[
+            Hue[0.0005], 
+            Thickness[0.005]], DirectedEdge["United States", "Netherlands"] -> 
+          Directive[
+            Hue[0.0005], 
+            Thickness[0.005]], DirectedEdge["Brazil", "Singapore"] -> 
+          Directive[
+            Hue[0.5], 
+            Thickness[0.0005]], DirectedEdge["Brazil", "Netherlands"] -> 
+          Directive[
+            Hue[0.03352997832934515], 
+            Thickness[0.0007975673723364428]], 
+          DirectedEdge["Australia", "Japan"] -> Directive[
+            Hue[0.0005], 
+            Thickness[0.005]], DirectedEdge["Netherlands", "Germany"] -> 
+          Directive[
+            Hue[0.0005], 
+            Thickness[0.005]], DirectedEdge["Australia", "South Korea"] -> 
+          Directive[
+            Hue[0.5], 
+            Thickness[0.0005]], DirectedEdge["Australia", "China"] -> 
+          Directive[
+            Hue[0.27476694532291285`], 
+            Thickness[0.0029708733812875035`]], 
+          DirectedEdge["United States", "Brazil"] -> Directive[
+            Hue[0.5], 
+            Thickness[0.0005]]}, 
+        EdgeWeight -> {26706879521, 13011841623, 12264057014, 105039244765, 
+         45731457281, 20414686860, 49134679864, 32953493074, 13249614889, 
+         21755066797, 6060108761, 4948774485}, GraphLayout -> Automatic, 
+        ImageSize -> Large, VertexLabels -> {Automatic}}]]}, 
+     TagBox[GraphicsGroupBox[{
+        {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[
+         Medium], 
+         {Hue[0.0005], Thickness[0.005], 
+          ArrowBox[BezierCurveBox[CompressedData["
+1:eJxTTMoPSmViYGCQAWIQjQo4HGbympsuPrTC/qSydvHXOewOcuvXBN86vMu+
+fVaS7kNNdofqPTNFz04+am+Zskzv8DI2B/VP0yd4HDtnf7fhW9lsYTYHn5qM
+s+trrtiXfwhiyypgdXiariTVKXbLnmXz7jt6e1kc3t+1EY+QeGDfcsLg18uf
+zA6yNuatk1If2/802BQ3W43ZodqP4frnT8/sE9/Yczk7MzmETw4Vtb/5wt7Y
+VUh98n5GhwstoT4hba/sP7h1zvtmyujwSImhxvjXa/sZH5cU5C5jcOjPDV1y
+x+StvZZr6tzvAgwO11JCj/qbvbMPaJ7iqfX6n/1ODob7Pf/e2SueW87bs+Kv
+vVlk6MfJve/tT2axtItE/bH3Cwv9k/L4vb175Kqth///soeEywf7WTNB4Cec
+f/7G0dfzzX/A+V8OK6U+ePnNnhHKZ4vewBq94Stcnn1e3ln+7i9w/tee2D3/
+Kj/D+ZfVay+p136C88HKp3yE8yMS/Uo0DnyA82E0AH8WtZE=
+            "]], 0.043048128342245986`]}, 
+         {Hue[0.026361870975321264`], Thickness[0.000732989828606498], 
+          ArrowBox[{{0., 3.}, {-2., 2.}}, 0.043048128342245986`]}, 
+         {Hue[0.5], Thickness[0.0005], 
+          ArrowBox[{{0., 3.}, {0., 2.}}, 0.043048128342245986`]}, 
+         {Hue[0.0005], Thickness[0.005], 
+          ArrowBox[{{1., 1.}, {0., 0.}}, 0.043048128342245986`]}, 
+         {Hue[0.14993329854066315`], Thickness[0.001846245932798767], 
+          ArrowBox[{{1., 1.}, {1., 0.}}, 0.043048128342245986`]}, 
+         {Hue[0.5], Thickness[0.0005], 
+          ArrowBox[{{1., 1.}, {2., 0.}}, 0.043048128342245986`]}, 
+         {Hue[0.0005], Thickness[0.005], 
+          ArrowBox[{{-2., 2.}, {-3., 1.}}, 0.043048128342245986`]}, 
+         {Hue[0.27476694532291285`], Thickness[0.0029708733812875035`], 
+          ArrowBox[{{-2., 2.}, {-1., 1.}}, 0.043048128342245986`]}, 
+         {Hue[0.5], Thickness[0.0005], 
+          ArrowBox[{{-2., 2.}, {-2., 1.}}, 0.043048128342245986`]}, 
+         {Hue[0.03352997832934515], Thickness[0.0007975673723364428], 
+          ArrowBox[{{0., 2.}, {1., 1.}}, 0.043048128342245986`]}, 
+         {Hue[0.0005], Thickness[0.005], 
+          ArrowBox[{{0., 2.}, {-1., 1.}}, 0.043048128342245986`]}, 
+         {Hue[0.5], Thickness[0.0005], 
+          ArrowBox[{{0., 2.}, {0., 1.}}, 0.043048128342245986`]}}, 
+        {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[
+         0.7]}], {DiskBox[{0., 3.}, 0.043048128342245986], 
+          InsetBox["\<\"United States\"\>", 
+           Offset[{2, 2}, {0.043048128342245986, 3.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{1., 1.}, 0.043048128342245986], 
+          InsetBox["\<\"Netherlands\"\>", 
+           Offset[{2, 2}, {1.043048128342246, 1.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{-2., 2.}, 0.043048128342245986],
+           InsetBox["\<\"Australia\"\>", 
+           Offset[{2, 2}, {-1.956951871657754, 2.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{0., 2.}, 0.043048128342245986], 
+          InsetBox["\<\"Brazil\"\>", 
+           Offset[{2, 2}, {0.043048128342245986, 2.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{0., 0.}, 0.043048128342245986], 
+          InsetBox["\<\"Germany\"\>", 
+           Offset[{2, 2}, {0.043048128342245986, 0.043048128342245986}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{1., 0.}, 0.043048128342245986], 
+          InsetBox["\<\"France\"\>", 
+           Offset[{2, 2}, {1.043048128342246, 0.043048128342245986}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{2., 0.}, 0.043048128342245986], 
+          InsetBox["\<\"Belgium\"\>", 
+           Offset[{2, 2}, {2.043048128342246, 0.043048128342245986}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{-3., 1.}, 0.043048128342245986],
+           InsetBox["\<\"Japan\"\>", 
+           Offset[{2, 2}, {-2.956951871657754, 1.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{-1., 1.}, 0.043048128342245986],
+           InsetBox["\<\"China\"\>", 
+           Offset[{2, 2}, {-0.956951871657754, 1.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{-2., 1.}, 0.043048128342245986],
+           InsetBox["\<\"South Korea\"\>", 
+           Offset[{2, 2}, {-1.956951871657754, 1.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}, {DiskBox[{0., 1.}, 0.043048128342245986], 
+          InsetBox["\<\"Singapore\"\>", 
+           Offset[{2, 2}, {0.043048128342245986, 1.043048128342246}], 
+           ImageScaled[{0, 0}],
+           BaseStyle->"Graphics"]}}}],
+      MouseAppearanceTag["NetworkGraphics"]],
+     AllowKernelInitialization->False]],
+   DefaultBaseStyle->"NetworkGraphics",
+   FormatType->TraditionalForm,
+   FrameTicks->None,
+   ImageSize->{330.73164409409367`, 197.32249884818881`}], 
+  GraphicsBox[{{
+     {EdgeForm[GrayLevel[0.5]], FaceForm[None], 
+      FilledCurveBox[
+       BSplineCurve[{{3.3492128833016372`, 0.5385925720134519}, {
+        3.445740792863855, -0.11120960218868559`}, {
+        3.668159997241226, -0.11120960218868559`}, {4.121274700732696, 
+        0.3416749018818775}, {4.121274700732696, 0.5640941062592486}, {
+        4.038973516972295, 1.2248357234616005`}, {3.8165543125949237`, 
+        1.2248357234616005`}, {3.3492128833016372`, 0.7610117763908231}}, 
+        SplineClosed -> True]]}, 
+     {EdgeForm[GrayLevel[0.5]], FaceForm[None], 
+      FilledCurveBox[
+       BSplineCurve[{{0.7087230432134265, 0.4978246546148096}, {
+        0.8540032769059566, 1.0541278025849388`}, {0.8540032769059566, 
+        1.2765470069623102`}, {0.6315840725285854, 
+        1.2765470069623102`}, {-0.11120960218868559`, 
+        0.9148276488598671}, {-0.11120960218868559`, 0.6924084444824959}, {
+        0.2395223619434118, -0.06535792530066464}, {
+        0.461941566320783, -0.06535792530066464}}, SplineClosed -> True]]}, 
+     {EdgeForm[GrayLevel[0.5]], FaceForm[None], 
+      FilledCurveBox[
+       BSplineCurve[{{1.9847650451752674`, 0.889118268217579}, {
+        2.207184249552639, 0.889118268217579}, {2.3666453586709806`, 
+        1.4089421034343683`}, {2.4034169153874414`, 2.0309667053295244`}, {
+        2.4034169153874414`, 2.253385909706896}, {2.18099771101007, 
+        2.253385909706896}, {1.9847650451752674`, 1.11153747259495}}, 
+        SplineClosed -> True]]}}, {
+     {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], 
+      Arrowheads[{{Medium, 0.8}}], 
+      {Hue[0.0005], Thickness[0.005], 
+       ArrowBox[
+        BezierCurveBox[{{2.095974647363953, 1.0003278704062646`}, {
+         2.496884522814924, 1.1076303845615287`}, {2.8180638437067236`, 
+         0.9550209811083983}, {3.1392431645985233`, 0.8024115776552679}, {
+         3.460422485490323, 0.6498021742021375}},
+         SplineDegree->2]]}, 
+      {Hue[0.026361870975321264`], Thickness[0.000732989828606498], 
+       ArrowBox[
+        BezierCurveBox[{{2.095974647363953, 1.0003278704062646`}, {
+         1.7993172909100947`, 1.1669762987081342`}, {1.422929379897065, 
+         1.0737128094016095`}, {1.0465414688840355`, 0.9804493200950847}, {
+         0.5975134410247409, 0.6090342568034952}},
+         SplineDegree->2]]}, 
+      {Hue[0.5], Thickness[0.0005], 
+       ArrowBox[{{2.095974647363953, 1.0003278704062646`}, {2.255435756482295,
+         1.520151705623054}}]}, 
+      {Hue[0.0005], Thickness[0.005], 
+       ArrowBox[{{3.460422485490323, 0.6498021742021375}, {
+        3.9277639147836094`, 1.1136261212729148`}}]}, 
+      {Hue[0.14993329854066315`], Thickness[0.001846245932798767], 
+       ArrowBox[{{3.460422485490323, 0.6498021742021375}, {
+        3.5569503950525405`, 0.}}]}, 
+      {Hue[0.5], Thickness[0.0005], 
+       ArrowBox[{{3.460422485490323, 0.6498021742021375}, {4.010065098544011, 
+        0.4528845040705631}}]}, 
+      {Hue[0.0005], Thickness[0.005], 
+       ArrowBox[{{0.5975134410247409, 0.6090342568034952}, {0., 
+        0.8036180466711815}}]}, 
+      {Hue[0.27476694532291285`], Thickness[0.0029708733812875035`], 
+       ArrowBox[{{0.5975134410247409, 0.6090342568034952}, {0.742793674717271,
+         1.1653374047736245`}}]}, 
+      {Hue[0.5], Thickness[0.0005], 
+       ArrowBox[{{0.5975134410247409, 0.6090342568034952}, {
+        0.3507319641320974, 0.04585167688802094}}]}, 
+      {Hue[0.03352997832934515], Thickness[0.0007975673723364428], 
+       ArrowBox[
+        BezierCurveBox[{{2.255435756482295, 1.520151705623054}, {
+         2.496884522814924, 1.1076303845615287`}, {2.8180638437067236`, 
+         0.9550209811083983}, {3.1392431645985233`, 0.8024115776552679}, {
+         3.460422485490323, 0.6498021742021375}},
+         SplineDegree->2]]}, 
+      {Hue[0.0005], Thickness[0.005], 
+       ArrowBox[
+        BezierCurveBox[{{2.255435756482295, 1.520151705623054}, {
+         1.7993172909100947`, 1.1669762987081342`}, {1.422929379897065, 
+         1.0737128094016095`}, {1.0465414688840355`, 0.9804493200950847}, {
+         0.742793674717271, 1.1653374047736245`}},
+         SplineDegree->2]]}, 
+      {Hue[0.5], Thickness[0.0005], 
+       ArrowBox[{{2.255435756482295, 1.520151705623054}, {2.2922073131987557`,
+         2.14217630751821}}]}}, 
+     {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], {
+       {Hue[0.8, 0.6, 0.8], EdgeForm[{Hue[0.8, 0.6, 0.8], Opacity[1]}], 
+        DiskBox[{2.095974647363953, 1.0003278704062646`}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"United States\"\>", 
+        Offset[{2, 2}, {2.1330445147601815, 1.0373977378024932}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0, 1, 0.8], EdgeForm[{Hue[0, 1, 0.8], Opacity[1]}], 
+        DiskBox[{3.460422485490323, 0.6498021742021375}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"Netherlands\"\>", 
+        Offset[{2, 2}, {3.4974923528865514, 0.686872041598366}], ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0.14, 1, 0.9], EdgeForm[{Hue[0.14, 1, 0.9], Opacity[1]}], 
+        DiskBox[{0.5975134410247409, 0.6090342568034952}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"Australia\"\>", 
+        Offset[{2, 2}, {0.6345833084209694, 0.6461041241997237}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0.8, 0.6, 0.8], EdgeForm[{Hue[0.8, 0.6, 0.8], Opacity[1]}], 
+        DiskBox[{2.255435756482295, 1.520151705623054}, 0.03706986739622853]},
+        InsetBox["\<\"Brazil\"\>", 
+        Offset[{2, 2}, {2.2925056238785233, 1.5572215730192824}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0, 1, 0.8], EdgeForm[{Hue[0, 1, 0.8], Opacity[1]}], 
+        DiskBox[{3.9277639147836094`, 1.1136261212729148`}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"Germany\"\>", 
+        Offset[{2, 2}, {3.964833782179838, 1.1506959886691432}], ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0, 1, 0.8], EdgeForm[{Hue[0, 1, 0.8], Opacity[1]}], 
+        DiskBox[{3.5569503950525405`, 0.}, 0.03706986739622853]}, 
+       InsetBox["\<\"France\"\>", 
+        Offset[{2, 2}, {3.594020262448769, 0.03706986739622853}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0, 1, 0.8], EdgeForm[{Hue[0, 1, 0.8], Opacity[1]}], 
+        DiskBox[{4.010065098544011, 0.4528845040705631}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"Belgium\"\>", 
+        Offset[{2, 2}, {4.04713496594024, 0.4899543714667916}], ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0.14, 1, 0.9], EdgeForm[{Hue[0.14, 1, 0.9], Opacity[1]}], 
+        DiskBox[{0., 0.8036180466711815}, 0.03706986739622853]}, 
+       InsetBox["\<\"Japan\"\>", 
+        Offset[{2, 2}, {0.03706986739622853, 0.8406879140674101}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0.14, 1, 0.9], EdgeForm[{Hue[0.14, 1, 0.9], Opacity[1]}], 
+        DiskBox[{0.742793674717271, 1.1653374047736245`}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"China\"\>", 
+        Offset[{2, 2}, {0.7798635421134995, 1.2024072721698529}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0.14, 1, 0.9], EdgeForm[{Hue[0.14, 1, 0.9], Opacity[1]}], 
+        DiskBox[{0.3507319641320974, 0.04585167688802094}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"South Korea\"\>", 
+        Offset[{2, 2}, {0.3878018315283259, 0.08292154428424947}], 
+        ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}, {
+       {Hue[0.8, 0.6, 0.8], EdgeForm[{Hue[0.8, 0.6, 0.8], Opacity[1]}], 
+        DiskBox[{2.2922073131987557`, 2.14217630751821}, 
+         0.03706986739622853]}, 
+       InsetBox["\<\"Singapore\"\>", 
+        Offset[{2, 2}, {2.329277180594984, 2.1792461749144385}], ImageScaled[{0, 0}],
+        BaseStyle->"Graphics"]}}}},
+   FormatType->TraditionalForm,
+   FrameTicks->None,
+   ImageSize->{352.8571401551801, 196.7665806080151}]}]], "Input",
+ CellChangeTimes->{{3.961197054167197*^9, 3.96119707529169*^9}, {
+  3.961197205964314*^9, 3.961197206709009*^9}},
+ TextAlignment->Left,ExpressionUUID->"552599a2-9ccd-4bb0-95ef-e1e1d22ae7db"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+ScreenStyleEnvironment->"Slideshow Presentation",
+WindowMargins->{{84, Automatic}, {Automatic, 19}},
+TaggingRules-><|
+ "ChatNotebookSettings" -> <||>, 
+  "PresenterSettings" -> <|
+   "ShowNavigationBar" -> False, "SlideBreakStyles" -> {}, "ShowSlideBreaks" -> 
+    False, "Theme" -> <|
+     "ThemeName" -> "Default", "FontSetName" -> "Default", "ColorSetName" -> 
+      "Default"|>, "Dialogs" -> <|"SlideBreakDefaults" -> None|>, 
+    "UserModifications" -> {{"Chapter", CellMargins -> {{92, 27}, {8, 15}}}, {
+      "Input", CellMargins -> {{92, 21}, {7, 24}}}, {
+      "Text", CellMargins -> {{92, 21}, {5, 17}}}, {
+      "Input", TextAlignment -> Left}, {"Chapter", TextAlignment -> Center}, {
+      "Title", TextAlignment -> Center}, {
+      "InheritFromParent", TextAlignment -> Center}, {
+      "Title", CellMargins -> {{55, 55}, {13, 48}}}, {
+      "InheritFromParent", CellMargins -> {{55, 55}, {13, 70}}}}, 
+    "WindowSize" -> {1710, 1069}, "WindowMargins" -> {{0, 0}, {0, 5}}|>|>,
+StyleHints-><|"MagnificationScale" -> 0.75|>,
+FrontEndVersion->"14.2 for Mac OS X ARM (64-bit) (March 16, 2025)",
+StyleDefinitions->FrontEnd`FileName[{"PresenterTools"}, "Default.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"2f1f6e12-52f5-4a5d-bc41-b390aec421fe"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "SlideShowHeader"->{
+  Cell[576, 22, 136, 2, 1, "SlideShowNavigationBar",ExpressionUUID->"3009c74e-3211-4a51-a4bb-073648a9f438",
+   CellTags->"SlideShowHeader"],
+  Cell[11410, 247, 122, 2, 1, "SlideShowNavigationBar",ExpressionUUID->"296aac38-aa1c-481d-8c04-b334d57e840e",
+   CellTags->"SlideShowHeader"]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"SlideShowHeader", 36466, 750}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 136, 2, 1, "SlideShowNavigationBar",ExpressionUUID->"3009c74e-3211-4a51-a4bb-073648a9f438",
+ CellTags->"SlideShowHeader"],
+Cell[715, 26, 9727, 192, 595, "Input",ExpressionUUID->"bb6213da-ef1f-4ef4-8ba7-17dacc4c4fd6"],
+Cell[CellGroupData[{
+Cell[10467, 222, 277, 6, 230, "Chapter",ExpressionUUID->"92d9ed75-3f92-41a8-8267-905894cd2ee1"],
+Cell[10747, 230, 614, 11, 179, "Text",ExpressionUUID->"4a81a2b4-a09f-43e4-9bdd-1d16e02f6923"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11410, 247, 122, 2, 1, "SlideShowNavigationBar",ExpressionUUID->"296aac38-aa1c-481d-8c04-b334d57e840e",
+ CellTags->"SlideShowHeader"],
+Cell[CellGroupData[{
+Cell[11557, 253, 196, 3, 132, "Section",ExpressionUUID->"32193636-af7a-46ff-9836-d1046e5af9e7"],
+Cell[11756, 258, 228, 3, 72, "Item",ExpressionUUID->"632a0ffb-08b1-4417-a549-dea250be0c12"],
+Cell[11987, 263, 236, 5, 72, "Item",ExpressionUUID->"03d84775-1748-400f-9cfd-903292cb1b8c"],
+Cell[CellGroupData[{
+Cell[12248, 272, 327, 5, 72, "Item",ExpressionUUID->"915026b5-3e67-420d-a06c-5d1d70957174"],
+Cell[12578, 279, 7096, 139, 246, "Input",ExpressionUUID->"0e4810ac-6248-4a9b-a6eb-19f8894a3b9b"],
+Cell[19677, 420, 15364, 296, 407, "Input",ExpressionUUID->"552599a2-9ccd-4bb0-95ef-e1e1d22ae7db"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
